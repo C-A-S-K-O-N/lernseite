@@ -132,8 +132,8 @@ table.conj td,table.conj th{white-space:nowrap}
 <main id="app"></main>
 <script>
 
-const EXAM_DATE = "2026-11-24";
-const EXAM_LABEL = "Französisch · Prüfung Di 24.11.";
+const EXAM_DATE = "2026-12-02";
+const EXAM_LABEL = "Französisch · Prüfung Mi 2.12.";
 
 const TOPICS = [
 {id:"p", n:1, title:"Le Présent (Formation)", short:"Présent"},
@@ -1214,7 +1214,17 @@ const PLAN = [
  {x:"'Fehler wiederholen' bei jedem Thema", go:"quiz/p/F"},
  {x:"Übung 4 bei Présent, Passé composé, Imparfait und Plus-que-parfait", go:"ueb/pq/4"}
 ]},
-{d:"Di 24.11.", t:"Prüfung", min:"15 min", tasks:[
+{d:"Mo 30.11.", t:"Auffrischen: alles einmal durch", min:"60 min", tasks:[
+ {x:"Merkblatt lesen", go:"merk"},
+ {x:"Übung 4 bei allen sechs Themen", go:"ueb/p/4"},
+ {x:"'Fehler wiederholen' bei jedem Thema", go:"quiz/p/F"}
+]},
+{d:"Di 1.12.", t:"Generalprobe", min:"75 min", tasks:[
+ {x:"Prüfungssimulation (45 min, ohne Hilfe)", go:"sim"},
+ {x:"Fehler aus der Simulation im Kapitel nachlesen", go:"guide"},
+ {x:"Trainer 'Schwer' 2 Runden", go:"trainer/hard"}
+]},
+{d:"Mi 2.12.", t:"Prüfung", min:"15 min", tasks:[
  {x:"Merkblatt lesen", go:"merk"},
  {x:"Eine Runde Trainer 'Schwer'", go:"trainer/hard"}
 ]}
