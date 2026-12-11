@@ -43,6 +43,19 @@ h2{font-family:var(--display);font-size:22px;font-weight:650;margin:40px 0 14px;
 .dayh{margin:22px 0 6px;font-family:var(--display);font-weight:650;font-size:16px}
 .empty{padding:18px 0;color:var(--mute)}
 .foot{margin-top:46px;font-size:13.5px;color:var(--mute);max-width:60ch}
+.hw-add{display:grid;grid-template-columns:1fr 150px auto;gap:8px;padding:14px 0;border-bottom:1px solid #EFF1F4}
+.hw-add input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:0}
+.hw-add button,.hw-x{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:6px 12px;cursor:pointer}
+.hw-add button:hover,.hw-x:hover{border-color:var(--ink)}
+.hw{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EFF1F4}
+.hw:last-child{border-bottom:none}
+.hw input{width:18px;height:18px;accent-color:var(--ink)}
+.hw .due{font-size:13px;color:var(--mute);white-space:nowrap}
+.hw .due.late{color:var(--no);font-weight:600}
+.hw.done .tx{text-decoration:line-through;color:var(--mute)}
+.hw-x{padding:2px 9px;color:var(--mute)}
+details.hw-done summary{cursor:pointer;color:var(--mute);font-size:14px;padding:12px 0}
+@media (max-width:600px){.hw-add{grid-template-columns:1fr 1fr}.hw-add input:first-child{grid-column:1/-1}}
 @media (max-width:600px){
   .brand{margin-bottom:30px}
   .slot{grid-template-columns:78px 1fr;row-gap:6px}
@@ -60,13 +73,19 @@ h2{font-family:var(--display);font-size:22px;font-weight:650;margin:40px 0 14px;
 <h2 id="todayH">Heute</h2>
 <div class="panel" id="today"></div>
 
+<h2>Hausaufgaben</h2>
+<div class="panel">
+<form class="hw-add" id="hwForm"><input id="hwText" placeholder="Neue Hausaufgabe, zum Beispiel Mathe S. 42 Nr. 3" required><input id="hwDue" type="date" aria-label="Fällig am"><button>Hinzufügen</button></form>
+<div id="hwList"></div>
+</div>
+
 <h2>Prüfungen</h2>
 <div class="panel" id="exams"></div>
 
 <h2>Nächste Tage</h2>
 <div id="week"></div>
 
-<p class="foot">Fächer verschwinden nach der Prüfung automatisch. Häkchen und Resultate speichert dein Browser, sie gelten also pro Gerät. Die Zeiten stimmen mit deinem Google Kalender überein.</p>
+<p class="foot">Fächer verschwinden nach der Prüfung automatisch. Häkchen, Resultate und selbst eingetragene Hausaufgaben speichert dein Browser, sie gelten also pro Gerät. Die Zeiten stimmen mit deinem Google Kalender überein.</p>
 </main>
 <script>
 const SUBJECTS = [
@@ -134,6 +153,33 @@ document.getElementById("exams").innerHTML = active.length ? active.map(s => { c
 const future = relevant.filter(b => b[0] > today);
 const byDay = {}; future.forEach(b => (byDay[b[0]] = byDay[b[0]] || []).push(b));
 document.getElementById("week").innerHTML = Object.keys(byDay).length ? Object.keys(byDay).sort().map(d => `<div class="dayh">${dayName(d)}</div><div class="panel">${byDay[d].map(slot).join("")}</div>`).join("") : `<p class="empty">Keine weiteren Blöcke diese Woche.</p>`;
+// Hausaufgaben: feste Einträge aus dem Chat + eigene Einträge im Browser
+const HW_FIXED = [
+ {id:"f1", t:"WR: Reportage zum Gerichtsbesuch schreiben", due:"2026-12-11", done:true}
+];
+const HWK = "lernseite_hw", HWD = "lernseite_hw_done";
+const ld = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let hwOwn = ld(HWK, []), hwDone = ld(HWD, {});
+const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dShort = d => { const x = new Date(d + "T00:00:00"); return `${WD[x.getDay()].slice(0, 2)} ${x.getDate()}.${x.getMonth() + 1}.`; };
+function hwRender() {
+  const all = [...HW_FIXED.map(h => ({...h, fixed:true, done: hwDone[h.id] ?? h.done})), ...hwOwn.map(h => ({...h, done: !!hwDone[h.id]}))];
+  all.sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
+  const row = h => { const late = !h.done && h.due && h.due < today;
+    return `<div class="hw ${h.done ? "done" : ""}"><input type="checkbox" data-id="${h.id}" ${h.done ? "checked" : ""} aria-label="erledigt"><div class="tx">${esc(h.t)}</div><div class="due ${late ? "late" : ""}">${h.due ? (h.due === today ? "heute" : dShort(h.due)) : ""}</div>${h.fixed ? "<span></span>" : `<button class="hw-x" data-del="${h.id}" aria-label="Löschen">×</button>`}</div>`; };
+  const open = all.filter(h => !h.done), done = all.filter(h => h.done);
+  document.getElementById("hwList").innerHTML = (open.length ? open.map(row).join("") : `<p class="empty">Keine offenen Hausaufgaben.</p>`)
+    + (done.length ? `<details class="hw-done"><summary>Erledigt (${done.length})</summary>${done.map(row).join("")}</details>` : "");
+}
+document.getElementById("hwList").addEventListener("change", e => { const id = e.target.dataset.id; if (!id) return; hwDone[id] = e.target.checked; sv(HWD, hwDone); hwRender(); });
+document.getElementById("hwList").addEventListener("click", e => { const id = e.target.dataset.del; if (!id) return;
+  if (!confirm("Diese Hausaufgabe löschen?")) return; hwOwn = hwOwn.filter(h => h.id !== id); delete hwDone[id]; sv(HWK, hwOwn); sv(HWD, hwDone); hwRender(); });
+document.getElementById("hwForm").addEventListener("submit", e => { e.preventDefault();
+  const t = document.getElementById("hwText").value.trim(); if (!t) return;
+  hwOwn.push({id: "u" + Date.now(), t, due: document.getElementById("hwDue").value});
+  sv(HWK, hwOwn); e.target.reset(); hwRender(); });
+hwRender();
 </script>
 </body>
 </html>
