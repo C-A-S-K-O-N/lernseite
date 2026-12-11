@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Französisch Lernguide · Prüfung 24.11.</title>
+<title>Französisch Lernguide · Nachholprüfung 17.12.</title>
 <style>
 :root{--ink:#161616;--mute:#6b6b6b;--line:#e4e4e4;--soft:#f7f7f5;--acc:#1f4fa3;--ok:#1d7a3e;--no:#b3261e;}
 *{box-sizing:border-box}
@@ -132,8 +132,8 @@ table.conj td,table.conj th{white-space:nowrap}
 <main id="app"></main>
 <script>
 
-const EXAM_DATE = "2026-12-02";
-const EXAM_LABEL = "Französisch · Prüfung Mi 2.12.";
+const EXAM_DATE = "2026-12-17";
+const EXAM_LABEL = "Französisch · Nachholprüfung Do 17.12.";
 
 const TOPICS = [
 {id:"p", n:1, title:"Le Présent (Formation)", short:"Présent"},
@@ -1225,6 +1225,45 @@ const PLAN = [
  {x:"Trainer 'Schwer' 2 Runden", go:"trainer/hard"}
 ]},
 {d:"Mi 2.12.", t:"Prüfung", min:"15 min", tasks:[
+ {x:"Merkblatt lesen", go:"merk"},
+ {x:"Eine Runde Trainer 'Schwer'", go:"trainer/hard"}
+]},
+{d:"Fr 11.12.", t:"Nachholprüfung: Einstieg", min:"60 min", tasks:[
+ {x:"Merkblatt lesen", go:"merk"},
+ {x:"Prüfungssimulation als Test: wo stehst du?", go:"sim"},
+ {x:"Fehler aus der Simulation im Kapitel nachlesen", go:"guide"}
+]},
+{d:"Sa 12.12.", t:"Passé composé und Imparfait", min:"60 min", tasks:[
+ {x:"Kapitel Passé composé mit den Selbsttests", go:"guide/pc"},
+ {x:"Übung 1 Passé composé", go:"ueb/pc/1"},
+ {x:"Übung 1 und 2 Imparfait (PC oder Imparfait?)", go:"ueb/im/1"},
+ {x:"Quiz Passé composé B", go:"quiz/pc/B"}
+]},
+{d:"So 13.12.", t:"Plus-que-parfait und Futur", min:"60 min", tasks:[
+ {x:"Kapitel Plus-que-parfait", go:"guide/pq"},
+ {x:"Übung 4 Plus-que-parfait (wie im Unterricht)", go:"ueb/pq/4"},
+ {x:"Trainer Futur: 1 Runde", go:"trainer/fut"},
+ {x:"Übung 4 Futur", go:"ueb/fu/4"}
+]},
+{d:"Mo 14.12.", t:"Subjonctif", min:"60 min", tasks:[
+ {x:"Kapitel Subjonctif, auch 'Was im Buch noch vorkommt'", go:"guide/s"},
+ {x:"Trainer Subjonctif: 1 Runde", go:"trainer/subj"},
+ {x:"Übung 1 und Übung 4 Subjonctif", go:"ueb/s/4"},
+ {x:"Quiz Subjonctif B", go:"quiz/s/B"}
+]},
+{d:"Di 15.12.", t:"Présent und alles gemischt", min:"60 min", tasks:[
+ {x:"Trainer Présent: 1 Runde", go:"trainer/pres"},
+ {x:"Übung 4 Présent", go:"ueb/p/4"},
+ {x:"Alle Übungsblätter unter 90 % nochmals", go:"ueb"},
+ {x:"'Fehler wiederholen' bei jedem Thema", go:"quiz/p/F"}
+]},
+{d:"Mi 16.12.", t:"Generalprobe", min:"90 min", tasks:[
+ {x:"Prüfungssimulation (45 min, ohne Hilfe)", go:"sim"},
+ {x:"Fehler aus der Simulation im Kapitel nachlesen", go:"guide"},
+ {x:"Trainer 'Schwer' 2 Runden", go:"trainer/hard"},
+ {x:"Merkblatt einmal laut durchgehen", go:"merk"}
+]},
+{d:"Do 17.12.", t:"Nachholprüfung", min:"15 min", tasks:[
  {x:"Merkblatt lesen", go:"merk"},
  {x:"Eine Runde Trainer 'Schwer'", go:"trainer/hard"}
 ]}

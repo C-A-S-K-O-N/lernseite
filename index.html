@@ -63,45 +63,39 @@ h2{font-family:var(--display);font-size:22px;font-weight:650;margin:40px 0 14px;
 <h2>Prüfungen</h2>
 <div class="panel" id="exams"></div>
 
-<h2>Diese Woche</h2>
+<h2>Nächste Tage</h2>
 <div id="week"></div>
 
 <p class="foot">Fächer verschwinden nach der Prüfung automatisch. Häkchen und Resultate speichert dein Browser, sie gelten also pro Gerät. Die Zeiten stimmen mit deinem Google Kalender überein.</p>
 </main>
 <script>
 const SUBJECTS = [
- {key:"fr", name:"Französisch", file:"franz.html", date:"2026-12-02", when:"Mi 2.12.", desc:"Présent, Subjonctif, Passé composé, Imparfait, Plus-que-parfait, Futur", c:"#2F5BD3", store:"frhs26_"},
+ {key:"d", name:"Deutsch Buchgespräch", file:"buch.html#schloss", date:"2026-12-14", when:"Mo 14.12.", desc:"Franz Kafka, Das Schloss", c:"#C2410C", store:"dbuch_"},
+ {key:"wr", name:"WR Präsentation", file:"", date:"2026-12-15", when:"Di 15.12.", desc:"Fast Fashion, Absprache mit der Gruppe", c:"#0E7490", store:"wrpool_"},
+ {key:"film", name:"Film Club Nachprüfung", file:"", date:"2026-12-16", when:"Mi 16.12.", desc:"12:50 in A209, direkt nach Englisch", c:"#BE185D", store:"film_"},
+ {key:"fr", name:"Französisch Nachholprüfung", file:"franz.html", date:"2026-12-17", when:"Do 17.12.", desc:"Grosse Prüfung, gleicher Stoff: Présent, Subjonctif, Passé composé, Imparfait, Plus-que-parfait, Futur", c:"#2F5BD3", store:"frhs26_"},
+ {key:"fb", name:"Französisch Buch", file:"buch.html#petitpays", date:"2026-12-18", when:"Fr 18.12.", desc:"Gaël Faye, Petit pays", c:"#6D28D9", store:"frbuch_"},
  {key:"ef", name:"EF Sport", file:"ef.html", date:"2026-11-25", when:"Mi 25.11.", desc:"Energiebereitstellung und motorische Fähigkeiten, 60 min schriftlich", c:"#0E9F6E", store:"efsport_"},
  {key:"ma", name:"Mathe mündlich", file:"mathe.html", date:"2026-11-25", when:"Mi 25.11.", desc:"Differentialrechnung 2 bis 4 und Stochastik 2, 15 min ohne Hilfsmittel", c:"#7048E8", store:"mamue_"}
 ];
 // [Datum, Start, Ende, Fach, Inhalt]
 const BLOCKS = [
- ["2026-11-18","19:30","20:15","ef","Energiebereitstellung"],
- ["2026-11-18","20:30","21:00","fr","Présent"],
- ["2026-11-19","08:00","09:00","ma","Start: die Ableitung"],
- ["2026-11-19","17:05","17:50","fr","Passé composé und Imparfait"],
- ["2026-11-19","19:30","20:30","ef","Laktat und Schwellen"],
- ["2026-11-20","08:30","10:30","ma","Im Zug: alle Ableitungsregeln"],
- ["2026-11-20","10:45","11:45","fr","Im Zug: PC oder Imparfait, Plus-que-parfait"],
- ["2026-11-20","12:00","13:00","ef","Im Zug: Ausdauer"],
- ["2026-11-20","13:15","13:45","ma","Im Zug: Karteikarten Mathe, danach Trainer Französisch"],
- ["2026-11-21","10:00","11:00","ef","Koordination und Schnelligkeit"],
- ["2026-11-21","11:15","12:15","fr","Futur"],
- ["2026-11-21","14:00","15:00","ma","sin, cos, e, ln"],
- ["2026-11-22","10:00","11:00","ef","Kraft und Beweglichkeit"],
- ["2026-11-22","11:15","12:15","fr","Subjonctif"],
- ["2026-11-22","14:00","15:00","ma","Stochastik"],
- ["2026-11-23","16:30","17:15","ma","Im Auto: Präsentationen und Prüferfragen"],
- ["2026-11-23","17:30","18:45","ef","Übungstag"],
- ["2026-11-23","19:15","20:15","fr","Generalprobe"],
- ["2026-11-24","07:15","07:30","fr","Merkblatt vor der Prüfung"],
- ["2026-11-30","19:00","20:00","fr","Auffrischen: alles einmal durch"],
- ["2026-12-01","18:30","19:45","fr","Generalprobe"],
- ["2026-12-02","07:15","07:30","fr","Merkblatt vor der Prüfung"],
- ["2026-11-24","17:30","19:00","ef","Generalprobe"],
- ["2026-11-24","19:15","20:15","ma","Generalprobe mündlich"],
- ["2026-11-25","07:00","07:15","ef","Merkblatt vor der Prüfung"],
- ["2026-11-25","07:15","07:35","ma","Merkblatt und Präsentation laut"]
+ ["2026-12-11","18:00","19:00","fr","Einstieg: Simulation als Test, Fehler nachlesen"],
+ ["2026-12-11","19:15","20:00","d","Das Schloss: Inhalt und Figuren auffrischen"],
+ ["2026-12-12","11:15","12:15","fr","Passé composé und Imparfait"],
+ ["2026-12-12","14:00","15:00","d","Das Schloss: Themen, Textstellen, eigene Meinung"],
+ ["2026-12-13","10:00","10:45","d","Das Schloss: Gesprächsfragen laut beantworten"],
+ ["2026-12-13","11:00","12:00","fr","Plus-que-parfait und Futur"],
+ ["2026-12-14","07:15","07:45","d","Kurz vor dem Gespräch: Figuren und deine Meinung"],
+ ["2026-12-14","17:30","18:30","fr","Subjonctif"],
+ ["2026-12-14","18:45","19:15","wr","Mit der Gruppe abstimmen: Teile, Folien, Handout"],
+ ["2026-12-15","17:30","18:30","fr","Présent und alles gemischt"],
+ ["2026-12-15","18:45","19:15","film","Vorbereitung Nachprüfung (machst du selbst)"],
+ ["2026-12-16","16:45","18:15","fr","Generalprobe mit Simulation"],
+ ["2026-12-16","18:30","19:15","fb","Petit pays: Inhalt, Figuren, Lieblingsstellen"],
+ ["2026-12-17","07:15","07:35","fr","Merkblatt vor der Prüfung"],
+ ["2026-12-17","17:30","18:30","fb","Petit pays: Meinung auf Französisch, Fragen laut"],
+ ["2026-12-18","08:00","08:30","fb","Kurz vor der Besprechung: Wendungen und Wörter"]
 ];
 const pad = n => String(n).padStart(2, "0");
 const now = new Date();
@@ -121,19 +115,20 @@ const hl = document.getElementById("hl"), sb = document.getElementById("sub");
 if (!active.length) { hl.textContent = "Gerade keine Prüfung in Sicht."; sb.textContent = "Schick den nächsten Prüfungsstoff in den Chat, dann kommt das Fach hierher."; }
 else { const n = active[0], d = days(n.date); document.documentElement.style.setProperty("--next", n.c);
   hl.innerHTML = d === 0 ? `Heute ist <em>${n.name}</em>.` : d === 1 ? `Morgen ist <em>${n.name}</em>.` : `Noch ${d} Tage bis <em>${n.name}</em>.`;
-  const rest = active.slice(1); sb.textContent = rest.length ? `Danach ${rest.map(s => `${s.name} am ${s.when.replace(/\.$/, "")}`).join(" und ")}.` : "Das ist die letzte Prüfung in dieser Runde."; }
+  const rest = active.slice(1); const L = rest.map(s => `${s.name} am ${s.when.replace(/\.$/, "")}`); sb.textContent = rest.length ? `Danach ${L.length > 1 ? L.slice(0, -1).join(", ") + " und " + L[L.length - 1] : L[0]}.` : "Das ist die letzte Prüfung in dieser Runde."; }
 
 // Blöcke
 const relevant = BLOCKS.filter(b => active.some(s => s.key === b[3]));
 const slot = b => { const s = sub(b[3]); const st = b[0] < today || (b[0] === today && b[2] <= hm) ? "done" : (b[0] === today && b[1] <= hm && hm < b[2]) ? "live" : "";
-  return `<div class="slot ${st}"><div class="t">${b[1]}</div><div><div class="w"><i class="d" style="background:${s.c}"></i><div><div>${b[4]}</div><div class="f">${s.name}, bis ${b[2]}</div></div></div></div><a class="start" href="${s.file}">Öffnen</a></div>`; };
+  return `<div class="slot ${st}"><div class="t">${b[1]}</div><div><div class="w"><i class="d" style="background:${s.c}"></i><div><div>${b[4]}</div><div class="f">${s.name}, bis ${b[2]}</div></div></div></div>${s.file ? `<a class="start" href="${s.file}">Öffnen</a>` : ""}</div>`; };
 const tb = relevant.filter(b => b[0] === today);
 document.getElementById("today").innerHTML = tb.length ? tb.map(slot).join("") : `<p class="empty">Heute ist kein Lernblock geplant. Ein Zufallsquiz geht trotzdem immer.</p>`;
 document.getElementById("todayH").textContent = `Heute, ${dayName(today)}`;
 
 // Prüfungen
 document.getElementById("exams").innerHTML = active.length ? active.map(s => { const d = days(s.date), p = pct(s);
-  return `<a class="exam" href="${s.file}" style="--c:${s.c}"><div><div class="n">${s.name}</div><div class="m">${s.when}, ${s.desc}</div><div class="pr"><span><b style="width:${p}%"></b></span>${p} % vom Lernplan erledigt</div></div><div class="cd"><b>${d}</b><small>${d === 0 ? "heute" : d === 1 ? "Tag" : "Tage"}</small></div></a>`; }).join("") : `<p class="empty">Keine Prüfungen geplant.</p>`;
+  const tag = s.file ? "a" : "div", href = s.file ? ` href="${s.file}"` : "";
+  return `<${tag} class="exam"${href} style="--c:${s.c}"><div><div class="n">${s.name}</div><div class="m">${s.when}, ${s.desc}</div>${s.file ? `<div class="pr"><span><b style="width:${p}%"></b></span>${p} % vom Lernplan erledigt</div>` : ""}</div><div class="cd"><b>${d}</b><small>${d === 0 ? "heute" : d === 1 ? "Tag" : "Tage"}</small></div></${tag}>`; }).join("") : `<p class="empty">Keine Prüfungen geplant.</p>`;
 
 // Woche
 const future = relevant.filter(b => b[0] > today);
