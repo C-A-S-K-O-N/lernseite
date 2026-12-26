@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maturaarbeit · Fachgespräch</title>
+<style>
+:root{--ink:#161616;--mute:#6b6b6b;--line:#e4e4e4;--soft:#f7f7f5;--acc:#1f4fa3;--ok:#1d7a3e;--no:#b3261e;}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.top{max-width:920px;margin:0 auto;padding:10px 20px 0;display:flex;align-items:baseline;gap:12px}
+.top b{font-size:15px;letter-spacing:.02em}
+.top span{color:var(--mute);font-size:13px}
+#nav{max-width:920px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+#nav::-webkit-scrollbar{display:none}
+#nav a{padding:10px 10px 9px;color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}
+#nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.01em}
+h2{font-size:19px;margin:30px 0 10px}
+h3{font-size:16px;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+a{color:var(--acc)}
+.lead{color:#333;max-width:720px}
+.small{font-size:13px;color:var(--mute)}
+.crumb{font-size:13px;color:var(--mute);margin:0}
+.crumb a{color:var(--mute)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.hero p{margin:0;color:var(--mute);font-size:14px}
+.count{text-align:center;font-size:12px;color:var(--mute);min-width:70px}
+.count span{display:block;font-size:40px;font-weight:700;color:var(--ink);line-height:1}
+.bar{height:3px;background:var(--line);margin:14px 0 4px}
+.bar div{height:3px;background:var(--ink);transition:width .3s}
+.days{display:grid;gap:12px;margin-top:18px}
+.day{border:1px solid var(--line);padding:12px 14px}
+.dh{display:flex;gap:10px;align-items:baseline;margin-bottom:6px;flex-wrap:wrap}
+.dh span{color:#333}
+.dh em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mute)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid #f0f0f0;font-size:15px;cursor:pointer}
+.task input{margin-top:5px;accent-color:var(--ink)}
+.task span{flex:1}
+.task input:checked+span{color:var(--mute);text-decoration:line-through}
+.go{font-size:13px;white-space:nowrap;text-decoration:none}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+.tw{overflow-x:auto}
+table.data td,table.data th{padding:6px 10px;white-space:nowrap;text-align:center}
+table.data th{text-align:left}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--mute);margin:1px}
+.pill.good,.btn.good{border-color:var(--ok);color:var(--ok)}
+.pill.bad,.btn.bad{border-color:var(--no);color:var(--no)}
+.btn{display:inline-block;font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer;margin:3px 4px 3px 0;border-radius:3px}
+.btn.ghost,.btn.sm,.btn.good,.btn.bad{background:#fff;color:var(--ink)}
+.btn.sm{font-size:13px;padding:5px 10px;border-color:var(--line)}
+.btn.sm.on{background:var(--ink);color:#fff}
+.btns{white-space:nowrap}
+.list .row{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);align-items:center}
+.list .row b{width:22px;color:var(--mute)}
+.list .row .go{margin-left:auto}
+.tag{font-size:11px;color:var(--mute);border:1px solid var(--line);padding:1px 6px;border-radius:10px}
+.how{border-left:2px solid var(--ink);padding:4px 0 4px 14px;margin:14px 0;font-size:15px}
+.how ol{margin:6px 0 0;padding-left:20px}
+.note{font-size:14px;color:var(--mute);border:1px solid var(--line);padding:10px 12px;margin:10px 0}
+.formula{font-family:Georgia,serif;font-size:17px;padding:6px 0}
+.chapter ul,.chapter ol{padding-left:20px}
+.chapter li{margin:3px 0}
+.after{margin-top:30px;padding-top:16px;border-top:1px solid var(--ink)}
+.after b{display:block;margin-bottom:8px}
+.pn{display:flex;justify-content:space-between;margin-top:26px;font-size:14px}
+.qhead{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:10px}
+.qcard h2{font-size:20px;margin:22px 0 14px;line-height:1.35}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;font-size:15.5px;background:#fff;border:1px solid var(--line);padding:12px 14px;cursor:pointer;border-radius:3px;color:var(--ink)}
+.opt:hover{border-color:#999}
+.opt span{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.right{border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}
+.opt.wrong{border-color:var(--no);box-shadow:inset 3px 0 0 var(--no)}
+.fb{margin:14px 0;padding:10px 14px;border:1px solid var(--line);font-size:15px}
+.fb.y b,.y{color:var(--ok)}
+.fb.n b,.n{color:var(--no)}
+.rev{border-top:1px solid var(--line);padding:10px 0;font-size:14.5px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs a{font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--mute)}
+.tabs a.on{border-color:var(--ink);color:var(--ink)}
+svg{width:100%;height:auto;display:block}
+.chart{max-width:640px;border:1px solid var(--line);margin:12px 0}
+.ax{stroke:#222;stroke-width:1.2}
+.grid{stroke:#eee;stroke-width:1}
+.lb{font-size:11px;fill:#555;font-family:inherit}
+.dash{stroke:#888;stroke-dasharray:4 4;stroke-width:1}
+.c1{stroke:#b3261e;fill:none;stroke-width:2}
+.c2{stroke:#1d7a3e;fill:none;stroke-width:2}
+.c3{stroke:#1f4fa3;fill:none;stroke-width:2}
+.c4{stroke:#2e9e5b;fill:none;stroke-width:2}
+.c5{stroke:#222;fill:none;stroke-width:2}
+.pt{fill:#1f4fa3}
+.mark{fill:none;stroke:#161616;stroke-width:2}
+rect.blk{fill:#d9d9d4;stroke:#999}
+.guess{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:10px 0}
+.guess label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.guess input{font:inherit;padding:7px 9px;border:1px solid var(--line);width:130px}
+.drawcard{border-top:1px solid var(--line);padding:14px 0}
+.drawcard h2{font-size:17px;margin:0 0 6px}
+.sol{margin-top:10px}
+.sol svg{max-width:520px;border:1px solid var(--line)}
+.state{font-size:12px;margin-left:8px}
+.state.y{color:var(--ok)}.state.n{color:var(--no)}
+.simq{border-top:1px solid var(--line);padding:12px 0}
+.sopt{display:block;padding:4px 0 4px 4px;font-size:15px;cursor:pointer}
+.timer{position:sticky;top:90px;float:right;font-variant-numeric:tabular-nums;border:1px solid var(--ink);padding:4px 10px;background:#fff;font-size:15px}
+.ans{font:inherit;font-size:18px;padding:10px 12px;border:1px solid #bbb;width:100%;max-width:420px;margin:12px 8px 6px 0;border-radius:3px}
+.ans.sm{font-size:16px;padding:7px 10px;margin:6px 0 0;max-width:320px}
+.ans:disabled{background:#fafafa}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.acc button{font:inherit;font-size:15px;width:34px;height:32px;border:1px solid var(--line);background:#fff;border-radius:3px;cursor:pointer}
+.gap{display:inline-block;border-bottom:1.5px solid var(--ink);min-width:70px;color:transparent}
+.pron{font-weight:700}
+table.conj td,table.conj th{white-space:nowrap}
+.ans.inl{display:inline-block;width:170px;margin:2px 4px;font-size:15px;padding:4px 7px}
+.ans.wide{max-width:640px}
+.ans.okk{border-color:var(--ok);background:#f4faf6}.ans.nok{border-color:var(--no);background:#fdf5f4}
+.txt{line-height:2.3;font-size:16px}
+.res{font-size:14px;margin-top:4px}
+.ch{font:inherit;font-size:14px;min-width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:3px;cursor:pointer;margin:1px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.ol{border-top:1px solid currentColor;padding-top:1px}
+.formula{font-size:17px;padding:8px 0;font-family:inherit}
+.card{border:1px solid var(--ink);min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;margin:14px 0;cursor:pointer;font-size:20px;border-radius:4px}
+.card .back{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:18px;color:#333;width:100%}
+.timer.big{position:static;float:none;display:inline-block;font-size:28px;padding:6px 14px;margin:6px 0}
+.timer.over{color:var(--no);border-color:var(--no)}
+.cues{font-size:18px;line-height:1.9}
+.step{border-left:2px solid var(--ink);padding:2px 0 2px 14px;margin:14px 0}
+.step p{margin:4px 0}
+.hide{display:none}
+.sol{border-left:2px solid var(--ok);padding:6px 12px;margin:8px 0;font-size:15px}
+.ans.okk{border-color:var(--ok);background:#f4faf6}.ans.nok{border-color:var(--no);background:#fdf5f4}
+.btn.on{background:var(--ink);color:#fff}
+@media (max-width:600px){h1{font-size:24px}main{padding:18px 16px 70px}.count span{font-size:32px}.btns{white-space:normal}th,td{padding:7px 8px 7px 0}}
+.home{font-size:13px;text-decoration:none;margin-right:6px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="theme.css"><style>:root{--acc:#B45309}</style><style>mark.own{background:#FDE68A;color:inherit;padding:0 3px;border-radius:3px}
+.kc{margin-bottom:6px}.kc .btn.sm{margin-top:6px}textarea.ans{font-size:15.5px;line-height:1.5;max-width:720px;display:block}
+.qcard h2{margin-top:8px}</style></head>
+<body>
+<header><div class="top"><a class="home" href="index.html">← Alle Fächer</a><b>Maturaarbeit · Fachgespräch</b><span>Januar 2027</span></div><nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+
+const EXAM_DATE = "2027-01-15"; // genaues Datum selbst ergänzen
+const SECTIONS = [
+  {id:"prof", n:1, t:"Professor erklärt", short:"So läuft es"},
+  {id:"kern", n:2, t:"Meine Arbeit im Kern", short:"Kern"},
+  {id:"kritik", n:3, t:"Die Kritik und meine Antwort", short:"Kritik"},
+  {id:"pflicht", n:4, t:"Was ich mündlich liefern muss", short:"Pflicht"},
+  {id:"satz", n:5, t:"Satz-Test", short:"Satz-Test"},
+  {id:"fragen", n:6, t:"Fragen-Training", short:"Fragen"},
+  {id:"sim", n:7, t:"Simulation", short:"Simulation"},
+  {id:"zahlen", n:8, t:"Zahlen-Drill", short:"Zahlen"}
+];
+
+const PROF = `
+<p class="lead">Das Fachgespräch ist keine Abfrage. Kampik und Bezel wollen sehen, ob du deine Arbeit wirklich verstehst, ob du sie selbst geschrieben hast und ob du mit Kritik umgehen kannst wie eine Fachperson. 20 bis 25 Minuten, aufgezeichnet, 15 % der Gesamtnote.</p>
+
+<h3>Was bewertet wird</h3>
+<div class="tw"><table>
+<tr><th>Kriterium</th><th>Woran sie es merken</th></tr>
+<tr><td>Fachkompetenz</td><td>Du kennst deine Zahlen, Quellen und Begriffe genau und verwechselst nichts (zum Beispiel Frey &amp; Osborne mit Arntz et al.).</td></tr>
+<tr><td>Methodenkompetenz</td><td>Du kannst erklären, warum du Interviews gewählt hast, was Mayring ist und wo die Grenzen deiner Methode liegen.</td></tr>
+<tr><td>Diskussionskompetenz</td><td>Du gehst auf Einwände ein, nimmst neue Perspektiven auf, argumentierst sauber und benutzt die Fachbegriffe richtig.</td></tr>
+</table></div>
+
+<h3>Das Antwortschema bei Kritik</h3>
+<div class="how"><b>Anerkennen, begründen, weiterdenken</b><ol>
+<li><b>Anerkennen:</b> «Das stimmt.» oder «Da haben Sie einen Punkt.» Nicht verteidigen, was nicht zu verteidigen ist.</li>
+<li><b>Begründen:</b> «… weil ich damals …» Ehrlich sagen, wie es dazu kam.</li>
+<li><b>Weiterdenken:</b> «Heute würde ich … Daraus folgt für meine Arbeit …» Hier zeigst du Expertise.</li>
+</ol></div>
+<p>Beispiel: «Das stimmt, ich habe Marketing nicht definiert. Ich habe es als selbstverständlich angenommen. Heute würde ich es am Anfang eingrenzen, nämlich so: … Daraus folgt, dass Fall 2 eigentlich kein Marketing eines KMU zeigt, sondern eine Dienstleistung fürs Marketing.»</p>
+
+<h3>Regeln für das Gespräch</h3>
+<ul>
+<li><b>Laut denken statt schweigen.</b> «Darf ich kurz überlegen? … Ich würde sagen …» wirkt stark. Fünf Sekunden Stille wirken schwach.</li>
+<li><b>Nie etwas behaupten, was nicht in der Arbeit oder den Quellen steht.</b> Wenn du etwas nicht weisst: «Das habe ich nicht untersucht. Meine Vermutung wäre …, aber belegen kann ich das nicht.»</li>
+<li><b>Fachbegriffe korrekt.</b> «Exponiert» ist nicht «automatisierbar». «Augmentation» ist nicht «Effizienz». Siehe Glossar.</li>
+<li><b>30 bis 90 Sekunden pro Antwort.</b> Kurz antworten, dann aufhören. Wenn sie mehr wollen, fragen sie nach.</li>
+<li><b>Aktiv Themen anbieten, in denen du stark bist.</b> «Dazu hat Moser etwas Spannendes gesagt …» So lenkst du das Gespräch auf sicheren Boden.</li>
+<li><b>Kritik nicht persönlich nehmen.</b> Die Korreferentin hat 19 Punkte notiert. Das ist normal. Wer ruhig sagt «Das sehe ich heute auch so», gewinnt Punkte.</li>
+</ul>
+
+<h3>Deine starken Themen</h3>
+<p>Hierhin lenkst du das Gespräch, wenn du die Chance hast:</p>
+<ul>
+<li><b>Das Moser-Interview:</b> Team von 40 bis 45 auf 10 bis 12, «der extremste Effekt von allem» bei den Einstiegsstellen, 25 % der Zeit für Upskilling, Notizblock-Tag.</li>
+<li><b>Einstiegsstellen:</b> Moser bestätigt, was Brynjolfsson et al. (2026) mit US-Daten zeigen: Der Effekt läuft über weniger Neueinstellungen, nicht über Entlassungen.</li>
+<li><b>Praktika-Mindestlöhne:</b> Ein Faktor, den die Theorie nicht kennt. Er kam nicht auf eine geplante Frage, sondern im Gespräch. Das zeigt, warum qualitative Interviews wertvoll sind.</li>
+<li><b>Der zentrale Befund:</b> Der Effekt auf die Beschäftigung zeigt sich weniger in Entlassungen als in Stellen, die nicht geschaffen oder nicht nachbesetzt werden. Genau das erfassen die AXA-Umfragen nicht.</li>
+</ul>
+
+<h3>Was du nicht machen darfst</h3>
+<ul>
+<li>Nicht auswendig gelernte Sätze aufsagen. Die Leitfrage «Was bedeutet dieser Satz genau?» zielt genau darauf.</li>
+<li>Nicht beschönigen, was die KI gemacht hat. Steht in deinem eigenen Bericht (12.3), also kennt Kampik es.</li>
+<li>Nicht neue Zahlen erfinden, um eine Lücke zu füllen.</li>
+</ul>
+`;
+
+const KERN = [
+{k:"1", t:"Einleitung", body:`
+<p><b>Kernaussage:</b> KI verändert, wie KMU kommunizieren und werben. Weil KMU rund zwei Drittel der Arbeitsplätze stellen, betrifft das viele Erwerbstätige.</p>
+<ul>
+<li>57 % der KI nutzenden KMU sparen Zeit (2025), ein Jahr zuvor 46 % (AXA Schweiz &amp; Sotomo, 2025).</li>
+<li>KMU stellen rund zwei Drittel aller Arbeitsplätze (Bundesamt für Statistik, 2026).</li>
+<li><b>Leitfrage:</b> Inwiefern verändert der Einsatz von KI die Marketingabteilungen von Schweizer KMU und führt er primär zum Abbau von Arbeitsplätzen, oder entstehen dadurch neue Chancen und Tätigkeitsfelder?</li>
+<li><b>Hypothese:</b> KI macht bestehende Aufgaben vor allem effizienter, ohne dass formell Stellen abgebaut werden, und es entstehen neue Berufsfelder, die stärker auf Strategie und Kreativität ausgerichtet sind.</li>
+<li><b>Methode:</b> Literatur und Schweizer Studien plus zwei qualitative, leitfadengestützte Experteninterviews.</li>
+<li><b>Aufbau:</b> «Trichterlogik» von der breiten Basis zum konkreten Fall.</li>
+</ul>`},
+{k:"2", t:"Grundlagen KI und KMU", body:`
+<p><b>Kernaussage:</b> Generative KI erzeugt neue Inhalte auf Basis von Wahrscheinlichkeiten. KMU haben wenig Ressourcen, sind aber agil.</p>
+<ul>
+<li>Turing-Test (Turing, 1950): Kann ein Prüfer Mensch und Maschine nicht unterscheiden, gilt der Test als bestanden. Bezug zum Marketing: Offenlegung von KI-Inhalten.</li>
+<li>Transformer-Architektur 2017 (Vaswani et al., 2017): verarbeitet alle Teile einer Eingabe gleichzeitig. Kernmechanismus <b>Self-Attention</b>.</li>
+<li>Tokens, Wahrscheinlichkeiten, Parameter «Temperatur». <b>Halluzination</b> = plausibel klingende, aber falsche Inhalte (Ji et al., 2023).</li>
+<li>Diffusionsmodelle: Forward Diffusion (Rauschen hinzufügen), Reverse Diffusion (Bild rekonstruieren) (Bergmann &amp; Stryker, 2024).</li>
+<li><b>KMU-Definition (BFS):</b> unter 250 Mitarbeitende. Mikro 1 bis 9, klein 10 bis 49, mittel 50 bis 249. Über 99 % aller marktwirtschaftlichen Unternehmen (BFS, 2026).</li>
+<li>Restriktionen: weniger Budget für F&amp;E, keine Data-Science-Abteilungen, abhängig von SaaS-Tools.</li>
+<li>Nur rund ein Drittel der KI nutzenden KMU hat eine klare Datenschutzregelung, bei Mikrounternehmen mit 5 bis 9 Mitarbeitenden 23 % (AXA, 2025).</li>
+<li>KI bewusst integriert: 22 % (2024), 34 % (2025), 35 % (2026). Nichtnutzer: 45 % (2024), 29 % (2025), 26 % (2026). 2026 erproben 39 % (AXA, 2025 und 2026).</li>
+</ul>`},
+{k:"3", t:"Anwendungsfelder", body:`
+<p><b>Kernaussage:</b> KI senkt die Grenzkosten der Content-Produktion, macht Datenanalyse und Personalisierung für KMU zugänglich und automatisiert Kampagnen und Kundendienst. Dazu kommen rechtliche Risiken.</p>
+<ul>
+<li>Nutzung in KMU 2025: Übersetzungen 52 %, Korrespondenz 47 %, Werbetexte 38 %, Optimierung von Arbeitsschritten 34 %, Datenanalysen 32 % (AXA, 2025).</li>
+<li>Marketing- und Kommunikationsfachleute: ChatGPT 95 %, Microsoft Copilot 42 % (Stutz, 2024).</li>
+<li>Urheberrecht: Nur von Menschen geschaffene Werke sind geschützt. Midjourney verlangt ab 1 Million Dollar Jahresumsatz ein besonderes Abonnement (KMU-Portal des SECO, o. D.).</li>
+<li>Predictive Analytics, Clustering, Churn Prediction mit First-Party Data aus dem CRM. 24 % der KMU nutzen KI für personalisierte Werbung (AXA, 2025).</li>
+<li>Datenschutzgesetz gilt seit dem 1. September 2023 direkt für KI (EDÖB, 2025).</li>
+<li>Smart Bidding bei Google Ads (Google, o. D.).</li>
+<li>Feldstudie mit über 5000 Kundendienstmitarbeitenden: +15 % gelöste Anfragen pro Stunde, am meisten profitieren weniger Erfahrene (Brynjolfsson et al., 2025).</li>
+<li>Air Canada 2024 haftet für falsche Auskunft ihres Chatbots (Moffatt v. Air Canada, 2024).</li>
+</ul>`},
+{k:"4", t:"Extremposition 1: Abbau", body:`
+<p><b>Kernaussage:</b> Hohe Exposition in Studien, aber in Schweizer KMU bisher kaum Stellenabbau. Risiken sind Dequalifizierung, Homogenisierung und Kontrollverlust.</p>
+<ul>
+<li>Frey &amp; Osborne (2013): rund 47 % der US-Beschäftigung mit hohem Automatisierungsrisiko. <b>Berufsbasierter Ansatz.</b></li>
+<li>Goldman Sachs (2023): rund 300 Millionen Vollzeitstellen weltweit exponiert, rund zwei Drittel der Berufe in den USA teilweise betroffen.</li>
+<li>IWF (Cazzaniga et al., 2024): fast 40 % der Beschäftigung weltweit KI-exponiert, in Industrieländern rund 60 %.</li>
+<li>Arntz, Gregory &amp; Zierahn (2016): <b>tätigkeitsbasierter Ansatz</b> (Task-Based Approach), im Durchschnitt von 21 OECD-Ländern rund 9 % automatisierbar.</li>
+<li>Acemoglu &amp; Restrepo (2019): verdrängende Automatisierung vs. neue Aufgaben. Brynjolfsson (2022): <b>Automation vs. Augmentation</b>.</li>
+<li>Brynjolfsson et al. (2026): Beschäftigung 22- bis 25-Jähriger in KI-exponierten Berufen bleibt zurück, vor allem durch weniger Einstellungen.</li>
+<li>AXA 2024: mehr als die Hälfte erwartet kein verändertes Anforderungsprofil, unter KI-Nutzern beobachten 29 % eine Veränderung.</li>
+<li>AXA 2025: 57 % Zeitgewinne, nur 2 % Personalverzicht, 10 % Stellenausbau, ein Drittel veränderte Anforderungen.</li>
+<li>AXA 2026: 47 % Zeiteinsparung ohne Stellenwirkung, 12 % erwarten Personalverzicht, Werte stabil über drei Jahre.</li>
+<li>Fachkräftemangel Index 2025: weniger Mangel bei Büro und ICT, KI-exponierte Jobs mit weniger Ausschreibungen, aber schwache Konjunktur (Adecco &amp; SMM, 2025).</li>
+<li>HSLU: 2023 knapp ein Drittel ohne Erfahrung mit GenKI (Stutz, 2023). 2024: «GKI-Literacy» entscheidend, Unternehmen bieten zu wenig Weiterbildung an (Stutz, 2024).</li>
+<li>4.3: Lee et al. (2025), 319 Wissensarbeitende: hohes Vertrauen in GenKI geht mit weniger kritischem Denken einher. Doshi &amp; Hauser (2024): Geschichten mit KI kreativer bewertet, aber einander ähnlicher.</li>
+</ul>`},
+{k:"5", t:"Extremposition 2: Chancen", body:`
+<p><b>Kernaussage:</b> KI macht Werkzeuge der Grosskonzerne für alle zugänglich (Augmentation). Die Stimmung in KMU ist positiver geworden.</p>
+<ul>
+<li>KI als Chance: 35 % (2024), 45 % (2025), 41 % (2026). Negative Einschätzung: 20 % (2024), 13 % (2025), Bedrohung 15 % (2026) (AXA).</li>
+<li>WEF (2025): KI und Informationsverarbeitung sollen bis 2030 rund 11 Millionen Stellen schaffen und rund 9 Millionen verdrängen. Big-Data- und KI-Fachleute gehören zu den am schnellsten wachsenden Berufen.</li>
+<li>Neue Dienstleister verkaufen Know-how statt Endprodukte. Verweis auf die eigene Firma im Vorwort.</li>
+<li>HWZ/Swisscom (2025): GenKI und Datenanalyse am häufigsten, maschinelles Lernen zurück. Hürden: Fachkräftemangel, Regulierung, Modellgenauigkeit, Vertrauen.</li>
+<li>Raiffeisen (2026): Vorteile Automatisierung 47 %, Produktivität und Effizienz 37 %. Einsatz in IT, Marketing und Vertrieb, Kundenservice.</li>
+<li>Raiffeisen (2024): weniger als ein Viertel erwartet überhaupt Stellenabbau durch KI.</li>
+</ul>`},
+{k:"6", t:"Berufsbilder", body:`
+<p><b>Kernaussage:</b> Kein Nullsummenspiel. Der Schwerpunkt verschiebt sich von der Ausführung zu Strategie, Steuerung und Qualitätskontrolle.</p>
+<ul>
+<li>Unter Druck: Junior Copywriter, Bildbearbeitung für Produktkataloge (23 % der KMU nutzen KI für Bildgenerierung, AXA 2025), Reporting-Sachbearbeitung.</li>
+<li>Neu oder aufgewertet: AI Marketing Strategist, Prompt Engineer, Compliance und Datenschutz für KI-Marketing, Customer Experience Manager.</li>
+<li>Laut Text «aus den in Kapitel 3 bis 5 dargestellten Anwendungsfeldern und Studien abgeleitet». Genau hier setzt Kritik 13 an.</li>
+<li>Entstanden nach dem 1. Kolloquium: Kampik regte an, zuerst die Marketingstellen in KMU aufzuzeigen (Prozessdokumentation).</li>
+</ul>`},
+{k:"7", t:"Interviews", body:`
+<p><b>Kernaussage:</b> Fall 1 zeigt Augmentation ohne Abbau, Fall 2 einen starken Abbau in einer Agentur. Einstiegsstellen sind am stärksten betroffen.</p>
+<ul>
+<li>Methode: zwei leitfadengestützte Experteninterviews per Google Meet, vier Blöcke, geglättet transkribiert, Auswertung in Anlehnung an Mayring (2015), deduktive Kategorien plus induktiv ergänzte.</li>
+<li>Auswahl: operative KI-Erfahrung und unterschiedliche Perspektiven (Innensicht Mikrounternehmen, Aussensicht Agentur). Fragen an Moser bauten auf seinem Artikel «KI, or not to be» (Moser, 2025) auf.</li>
+<li><b>Fall 1</b> (4. September 2026): Webdesign B2B und eigener Onlineshop B2C, sieben Personen, Marketing = eine Person. 10 bis 20 Hook-Varianten pro Video. Grösster Unterschied im Support. Kein Stellenabbau, aber die Support-Automatisierung ersetzt eine sonst nötige Stelle. Bewusster Verzicht bei Rechnungen und NDAs.</li>
+<li><b>Fall 2</b> (10. September 2026, 59 Minuten): Foundry, Zürich, Berlin, kleiner Ableger New York, seit gut elf Jahren. Kunden u. a. Planted, Lime, Perplexity, Sennheiser, Axpo. Rund 25 % der Zeit für Upskilling, KI-Lizenzbudget rund 120 000, Team von 40 bis 45 auf 10 bis 12, «massgeblich» wegen KI. Aufwand eher halbiert. Oberste 10 bis 20 % brauchen Authentizität. Einstiegsstellen «der extremste Effekt von allem». Mindestlöhne für Praktika. Mehr Bürokratie durch KI-geprüfte Verträge.</li>
+<li>Tabelle 1: acht Kategorien, die letzte («Nebenwirkungen») induktiv.</li>
+</ul>`},
+{k:"8", t:"Synthese", body:`
+<p><b>Kernaussage:</b> Hypothese teilweise bestätigt. KI verschiebt Aufgaben, wirkt als Augmentation. Der Beschäftigungseffekt zeigt sich in nicht geschaffenen oder nicht nachbesetzten Stellen.</p>
+<ul>
+<li><b>Triangulation:</b> Eine Aussage gilt als abgesichert, wenn mindestens zwei der drei Quellenarten (Theorie, Studien, Interviews) übereinstimmen und keine klar widerspricht.</li>
+<li>Tabelle 2, fünf Thesen: (1) effizienter: abgesichert. (2) kaum formeller Abbau: abgesichert für KMU mit internem Marketing, nicht für Agenturen. (3) Einstiegsstellen unter Druck: abgesichert, aber ohne Schweizer Zahlen. (4) neue, strategischere Berufsfelder: teilweise. (5) Risiken für Marke, Kompetenzen, Daten: abgesichert.</li>
+<li>Handlungsempfehlungen: (1) KI gezielt für Repetitives, bewusste Grenzen. (2) interne Datenschutzregeln. (3) weiter in Einstiegspositionen investieren.</li>
+<li>Grenzen: zwei Interviews, Umfragen über alle Abteilungen, schnelle Entwicklung, eigene technologiefreundliche Perspektive.</li>
+</ul>`},
+{k:"9", t:"Fazit und Nachwort", body:`
+<ul>
+<li>KI ist eine strukturelle Veränderung. «Das bedeutet aber nicht automatisch einen generellen Abbau von Arbeitsplätzen.» (Kritik 17 setzt hier an.)</li>
+<li>Wichtigster Befund: weniger Entlassungen, sondern Stellen, die nicht mehr geschaffen oder nachbesetzt werden. Agenturen und Berufseinsteigende stärker betroffen.</li>
+<li>Ausbildung: Lehrpläne um GenKI-Kompetenzen erweitern, Grundlagen nicht vernachlässigen.</li>
+<li>Weiterführende Fragen: Schweizer Arbeitsmarktdaten zu Einstiegsstellen, Befragung von Marketingverantwortlichen zu nicht geschaffenen Stellen, Langzeitwirkung der Homogenisierung.</li>
+<li>Nachwort: Tempo des Themas, AXA 2026 erst wenige Wochen vor Abgabe, Quellenfehler (falsche Hochschule, falsches Jahr), Interviews brachten Unerwartetes.</li>
+</ul>`}
+];
+
+const GLOSSAR = [
+["Künstliche Intelligenz", "Systeme, die kognitive Fähigkeiten des Menschen nachahmen, etwa Lernen, Problemlösen und Mustererkennung (Kap. 2.1)."],
+["Generative KI (GenAI)", "KI, die auf Basis grosser Datenmengen neue Inhalte erzeugt, also Text, Bild, Code oder Audio, statt nur festen Regeln zu folgen."],
+["Maschinelles Lernen", "Verfahren, die in Daten Muster erkennen und daraus Vorhersagen ableiten, zum Beispiel über das Kaufverhalten."],
+["Large Language Model (LLM)", "Grosses Sprachmodell auf Transformer-Basis. Berechnet Token für Token, was mit welcher Wahrscheinlichkeit als Nächstes folgt."],
+["Transformer, Self-Attention", "Architektur von 2017 (Vaswani et al.). Verarbeitet alle Teile einer Eingabe gleichzeitig und stellt über Self-Attention Bezüge zwischen allen Wörtern her."],
+["Token", "Kleiner Textbaustein (Wort oder Wortteil), als Zahlenvektor dargestellt."],
+["Halluzination", "Plausibel klingende, aber falsche oder erfundene Ausgabe, weil das Modell nach Wahrscheinlichkeit und nicht nach Wahrheit arbeitet (Ji et al., 2023)."],
+["Diffusionsmodell", "Bildmodell: lernt, Rauschen schrittweise zu entfernen (Reverse Diffusion), gesteuert durch einen Text-Prompt."],
+["KMU (BFS)", "Unternehmen mit weniger als 250 Mitarbeitenden: Mikro 1 bis 9, klein 10 bis 49, mittel 50 bis 249."],
+["Marketing", "In der Arbeit nicht definiert (Kritik 2). Deine eigene Definition steht im Teil «Pflicht»."],
+["Substitutionspotenzial", "Anteil der Tätigkeiten eines Berufs, den Maschinen technisch übernehmen könnten. Ein Potenzial, keine tatsächlich wegfallenden Stellen."],
+["KI-Exposition", "«Exponiert» heisst: KI kann einen Teil der Aufgaben übernehmen oder verändern. Nicht gleichbedeutend mit Ersatz (IWF, 2024)."],
+["Berufsbasierter Ansatz", "Bewertet ganze Berufe als automatisierbar oder nicht. Frey &amp; Osborne (2013): 47 %."],
+["Tätigkeitsbasierter Ansatz (Task-Based Approach)", "Bewertet einzelne Tätigkeiten innerhalb eines Berufs. Arntz et al. (2016): rund 9 %, weil in fast jedem Beruf Tätigkeiten bleiben, die schwer zu automatisieren sind."],
+["Automation vs. Augmentation", "Brynjolfsson (2022): KI, die Menschen ersetzt, gegenüber KI, die menschliche Fähigkeiten erweitert."],
+["Verdrängung vs. neue Aufgaben", "Acemoglu &amp; Restrepo (2019): Automatisierung verdrängt Arbeit, gleichzeitig entstehen neue Aufgaben für Menschen."],
+["Dequalifizierung (Deskilling)", "Schleichender Verlust von Fähigkeiten, wenn Kernkompetenzen an KI ausgelagert werden (Kap. 4.3, Lee et al., 2025)."],
+["Homogenisierung", "Inhalte verschiedener Marken gleichen sich an, wenn alle dieselben Modelle nutzen (Doshi &amp; Hauser, 2024)."],
+["First-Party Data", "Daten, die das Unternehmen selbst erhebt, etwa im CRM."],
+["Predictive Analytics, Clustering, Churn Prediction", "Vorhersagen aus Daten; automatische Gruppenbildung von Kundschaft; Vorhersage der Abwanderung."],
+["Smart Bidding", "KI-gestützte Gebotsstrategie bei Google Ads, passt das Gebot in jeder Auktion an."],
+["Qualitative Inhaltsanalyse nach Mayring", "Systematisches Auswerten von Texten (hier Transkripten) mit einem Kategoriensystem. Du hast in Anlehnung daran gearbeitet, also vereinfacht."],
+["Deduktive Kategorien", "Vorab aus Theorie und Leitfaden abgeleitet. Bei dir: aus den Leitfadenblöcken und den beiden Extrempositionen."],
+["Induktive Kategorien", "Erst aus dem Material entwickelt. Bei dir: «Nebenwirkungen» in Tabelle 1."],
+["Leitfadengestütztes Experteninterview", "Offenes Gespräch mit Fachperson entlang vorbereiteter Fragen, mit Raum für Nachfragen."],
+["Triangulation", "Mehrere Quellenarten auf dieselbe Frage beziehen. Bei dir: Theorie, Studien, Interviews; abgesichert bei mindestens zwei Übereinstimmungen ohne klaren Widerspruch."],
+["Hypothese", "Begründete Vermutung, die überprüft werden kann. Deine Hypothese wurde teilweise bestätigt."],
+["Soziale Erwünschtheit", "Interviewte antworten so, wie es gut ankommt, statt wie es ist."],
+["Geglättete Transkription", "Füllwörter, Versprecher und Wiederholungen entfernt, Satzbau leicht angepasst, Inhalt unverändert. Risiko: Beim Glätten kann sich etwas verändern."],
+["Extremposition", "Bewusst zugespitzte Gegenpole als methodisches Gerüst, um die Bandbreite sichtbar zu machen."],
+["Insourcing", "Aufgaben, die vorher extern lagen (Agentur), ins eigene Unternehmen holen."],
+["SaaS", "Software as a Service: Software im Abo aus der Cloud, zum Beispiel ChatGPT oder Canva."]
+];
+
+// 19 Kritikpunkte: q Kritik, v Urteil Professor, a Modellantwort, f Nachfrage, fa Antwort
+const KRITIK = [
+{q:"Die Literatur ist aneinandergereiht statt kritisch verarbeitet.",
+ v:"Berechtigt. Kapitel 4 und 5 stellen Studie nach Studie vor. Es fehlt, dass du Quellen gegeneinander abwägst. Das ist der Hauptgrund für die schriftliche Note.",
+ a:"Das stimmt. Ich habe die Studien oft nacheinander zusammengefasst, statt sie gegeneinander zu stellen. Heute würde ich zum Beispiel Frey &amp; Osborne mit 47 % und Arntz et al. mit rund 9 % direkt vergleichen und erklären, warum die Zahlen so weit auseinander liegen: Die einen bewerten ganze Berufe, die anderen einzelne Tätigkeiten. Daraus folgt, dass hohe Expositionszahlen allein nichts über tatsächlich wegfallende Stellen sagen.",
+ f:"Geben Sie mir ein zweites Beispiel, wo sich zwei Ihrer Quellen widersprechen.",
+ fa:"AXA zeigt über drei Jahre kaum Personalverzicht, 2025 nur 2 %. Der Fachkräftemangel Index 2025 zeigt bei KI-exponierten Jobs weniger Ausschreibungen und mehr Arbeitslosigkeit. Das passt zusammen, wenn der Effekt über nicht ausgeschriebene Stellen läuft und nicht über Entlassungen. Allerdings spielt dort auch die schwache Konjunktur mit, das habe ich in 4.2 erwähnt."},
+{q:"«Marketing» wird weder definiert noch eingegrenzt.",
+ v:"Schwerer Punkt, weil Marketing im Titel steht. Ohne Definition ist unklar, was gemessen wird. Du musst im Gespräch eine eigene Definition liefern.",
+ a:"Das stimmt, ich habe den Begriff als bekannt vorausgesetzt. Heute würde ich ihn am Anfang definieren: [deine Definition aus dem Teil «Pflicht»]. Daraus folgt eine Eingrenzung: Meine Arbeit schaut vor allem auf die operative Kommunikation, also Inhalte, Werbung, Kampagnen und Datenauswertung, und weniger auf Preis- oder Produktpolitik.",
+ f:"Fällt dann der Kundendienst-Chatbot aus Kapitel 3.3 noch unter Ihr Marketing?",
+ fa:"Mit meiner Eingrenzung eher am Rand. Ich habe ihn aufgenommen, weil der Kundenkontakt bei KMU oft bei derselben Person liegt, bei Fall 1 ist es sogar so: Der grösste Zeitgewinn war im Support. Sauber wäre gewesen, das als Grenzfall zu kennzeichnen."},
+{q:"Die AXA-Studie befragt alle Bereiche, nichts spezifisch zum Marketing. Das wird erst bei den Grenzen erwähnt.",
+ v:"Berechtigt. Deine wichtigste Zahlenquelle passt nicht genau zur Fragestellung, und du sagst es zu spät.",
+ a:"Das stimmt. Die AXA-Zahlen gelten für KMU über alle Abteilungen, ich habe das erst in 8.4 gesagt. Heute würde ich es direkt in 4.2 schreiben, wo ich die Zahlen einführe. Marketingspezifisch sind bei mir vor allem die HSLU-Befragungen von Stutz, weil sie Marketing- und Kommunikationsfachleute befragen. Daraus folgt: Die AXA-Zahlen zeigen die Richtung für KMU allgemein, die Aussagen zum Marketing selbst stützen sich auf HSLU und die Interviews.",
+ f:"Warum haben Sie dann nicht nur marketingspezifische Studien verwendet?",
+ fa:"Für Schweizer KMU habe ich keine grosse Zeitreihe nur zum Marketing gefunden. Die AXA-Studie ist die einzige, die ich über drei Jahre vergleichen konnte. Das ist ein Kompromiss, den ich hätte begründen müssen."},
+{q:"Die Studienjahre sind uneinheitlich. Die Studie 2024 wird ausführlich behandelt, obwohl 2026 vorliegt.",
+ v:"Teilweise berechtigt. Du kannst erklären, warum, aber die Gewichtung wirkt zufällig.",
+ a:"Das stimmt teilweise. Die AXA-Studie 2026 ist erst am 15. September 2026 erschienen, also wenige Wochen vor der Abgabe. Ich habe sie noch eingearbeitet, aber nur ergänzt und nicht neu gewichtet. Heute würde ich die drei Jahre als Zeitreihe darstellen. Daraus folgt eine eigene Aussage: Die Werte sind über drei Jahre stabil, und die positive Einschätzung ist 2026 sogar leicht zurückgegangen, von 45 auf 41 %.",
+ f:"Welche Aussage aus 2024 würden Sie heute streichen?",
+ fa:"Ich würde 2024 nicht streichen, sondern nur noch als Ausgangspunkt der Zeitreihe nutzen. Zum Beispiel die 29 % der Nutzer mit verändertem Anforderungsprofil: Das zeigt den Anfang, die neueren Zahlen zeigen, wie es weitergeht."},
+{q:"Es ist unklar, was die zwei Extrempositionen zur Beantwortung beitragen.",
+ v:"Berechtigt. In 1.2 nennst du sie «methodisches Gerüst», danach nutzt du sie kaum noch ausdrücklich.",
+ a:"Das stimmt, ich habe den Nutzen nicht klar gemacht. Gedacht waren sie so: Sie zeigen die Bandbreite, bevor ich einordne, und aus ihnen habe ich die deduktiven Kategorien für die Interviews abgeleitet. Heute würde ich am Schluss jede Position ausdrücklich prüfen: Wo hat Extremposition 1 recht, wo Extremposition 2? Daraus folgt meine Antwort: Für KMU mit eigenem Marketing liegt die Realität näher bei Position 2, für Agenturen und Einstiegsstellen näher bei Position 1.",
+ f:"Wären die Extrempositionen nicht einfach ein Strohmann?",
+ fa:"Die Gefahr besteht. Deshalb habe ich Position 1 bewusst in ihrer stärksten Form gezeigt, mit IWF und Goldman Sachs. Ein Strohmann wäre es, wenn ich nur schwache Argumente zitiert hätte."},
+{q:"Die «Kritische Würdigung» in 4.3 bringt neue Informationen. In 5.3 steht «Innovationshypothese» ohne Erklärung.",
+ v:"Berechtigt, zwei formale Schwächen. Eine Würdigung soll das Gesagte bewerten, nicht Neues einführen. Ein Fachbegriff ohne Definition wirkt übernommen.",
+ a:"Das stimmt. In 4.3 bringe ich mit Lee et al. und Doshi &amp; Hauser neue Studien. Eigentlich ist das ein Kapitel über Risiken, keine Würdigung. Heute würde ich es «Risiken» nennen und eine echte Würdigung schreiben, die Extremposition 1 bewertet. Mit «Innovationshypothese» meinte ich die Annahme von Extremposition 2, dass KI neue Aufgaben und Chancen schafft. Das hätte ich so schreiben müssen.",
+ f:"Was wäre denn Ihre Würdigung von Extremposition 1 gewesen?",
+ fa:"Die Expositionszahlen sind hoch, aber sie messen technisches Potenzial. In Schweizer KMU zeigen die Umfragen über drei Jahre kaum formellen Abbau. Am stärksten trifft Position 1 bei den Einstiegsstellen zu, das zeigen Brynjolfsson et al. 2026 und Moser."},
+{q:"Die Funktionsweise von Sprach- und Bildmodellen steht ohne Bezug zur Fragestellung.",
+ v:"Berechtigt. Kapitel 2.2 ist korrekt, aber isoliert. Du kannst den Bezug mündlich nachliefern.",
+ a:"Das stimmt, ich habe den Bezug nicht hergestellt. Er wäre da: Weil Modelle nach Wahrscheinlichkeit arbeiten, entstehen Halluzinationen, darum braucht es menschliche Qualitätskontrolle, das zeigt auch der Fall Air Canada. Heute würde ich jedes technische Merkmal mit einer Folge fürs Marketing verbinden. Daraus folgt, warum Rollen wie Compliance oder Qualitätskontrolle in Kapitel 6 wichtiger werden.",
+ f:"Und welchen Bezug hat der Turing-Test?",
+ fa:"In der Arbeit verbinde ich ihn mit der Offenlegung: Wenn Kundinnen nicht mehr unterscheiden können, ob ein Mensch oder eine Maschine schreibt, wird die Kennzeichnung wichtig. Der EDÖB verlangt, dass man erkennt, wenn man mit einer Maschine spricht."},
+{q:"Unbelegte Aussagen auf S. 9, 10, 12 und 17.",
+ v:"Berechtigt. Die Stellen klingen plausibel, sind aber Behauptungen. In einer wissenschaftlichen Arbeit braucht jede Tatsachenbehauptung einen Beleg oder die Kennzeichnung als eigene Einschätzung.",
+ a:"Das stimmt. Zum Beispiel auf S. 9 die drei Restriktionen der KMU oder auf S. 17 «Technologische Umbrüche vernichten selten ganze Branchen». Das war meine Einschätzung, ich habe sie aber wie eine Tatsache formuliert. Heute würde ich entweder eine Quelle suchen oder klar schreiben «Ich gehe davon aus, dass …». Daraus folgt: Diese Stellen tragen meine Argumentation weniger, als es aussieht.",
+ f:"Woher hatten Sie denn die Aussage, dass KMU keine Data-Science-Abteilungen haben?",
+ fa:"Das war eine Annahme aus meiner Erfahrung und aus der Logik der Grösse: Ein Mikrounternehmen mit sieben Leuten, wie Fall 1, hat keine solche Abteilung. Belegt habe ich es nicht. Indirekt passt dazu, dass nur rund ein Drittel der KMU eine klare Datenschutzregel hat."},
+{q:"Die Annahme «KMU haben kleine Marketingbudgets» wird nicht hinterfragt, obwohl Planted als KMU mit sehr grossem Budget genannt wird.",
+ v:"Berechtigt und klug beobachtet. KMU ist über die Mitarbeiterzahl definiert, nicht über das Budget. Ein Scale-up kann viel Geld haben.",
+ a:"Das stimmt. Ich habe KMU nach BFS über die Zahl der Mitarbeitenden definiert, beim Budget aber einfach angenommen, es sei klein. Planted hatte laut Moser in den ersten zwei Jahren über sechs Leute bei Foundry nur für sich arbeiten. Heute würde ich unterscheiden: kleine KMU mit knappem Budget und schnell wachsende KMU mit Investorengeld. Daraus folgt, dass meine These zur Demokratisierung vor allem für die erste Gruppe gilt.",
+ f:"Ist Planted überhaupt ein KMU?",
+ fa:"In der Arbeit nenne ich Planted ein Scale-up. Die genaue Mitarbeiterzahl habe ich nicht erhoben. «selbst ergänzen: prüfen, ob du die Zahl kennst, sonst so sagen»."},
+{q:"Keiner der Fälle hat eine Marketingabteilung.",
+ v:"Der wichtigste methodische Punkt. Die Leitfrage fragt nach Marketingabteilungen, deine Fälle sind eine Ein-Personen-Lösung und eine Agentur.",
+ a:"Das stimmt. Fall 1 hat eine Person im Marketing, Fall 2 ist eine Agentur, die das Marketing für andere macht. Ich habe die Fälle so gewählt, weil der Zugang schwierig war und weil eine Agentur Veränderungen bei vielen Kunden sieht. Heute würde ich in der Leitfrage von «Marketing» statt «Marketingabteilungen» sprechen oder einen dritten Fall mit einer echten Abteilung suchen. Daraus folgt: Für typische Schweizer Mikrounternehmen ist Fall 1 realistisch, weil dort Marketing oft eine Person ist.",
+ f:"Dann beantworten Sie Ihre Leitfrage ja gar nicht?",
+ fa:"Nicht vollständig, das gebe ich zu. Ich beantworte sie für zwei Formen, wie Marketing in kleinen Firmen tatsächlich organisiert ist: intern bei einer Person oder ausgelagert an eine Agentur. Für Abteilungen mit mehreren Leuten habe ich nur Umfragedaten."},
+{q:"Der Leitfaden geht kaum in die Tiefe.",
+ v:"Berechtigt. 12 Fragen in 4 Blöcken sind ein guter Rahmen, aber die Nachfragen fehlen gerade bei der Kernfrage.",
+ a:"Das stimmt. Mein grösster Fehler: Ich habe Moser nicht gefragt, ob die Stellen durch Entlassungen oder durch Nichtbesetzung weggefallen sind. Genau das wäre für meinen Hauptbefund entscheidend gewesen. Heute würde ich bei jeder Kernaussage nachfragen: Wie genau? Seit wann? Haben Sie eine Zahl? Gutes kam trotzdem, etwa die Praktika-Mindestlöhne, aber das kam nicht auf eine geplante Frage.",
+ f:"Warum haben Sie nicht nachgefragt?",
+ fa:"Im Gespräch war ich auf meinen Leitfaden konzentriert und wollte durchkommen. Mir ist erst beim Auswerten aufgefallen, dass die Antwort offen bleibt. Deshalb steht in der Arbeit nur mein Eindruck, und den habe ich als Eindruck gekennzeichnet."},
+{q:"Die Fallanalysen erzählen nach, statt zu verdichten.",
+ v:"Berechtigt. 7.2 und 7.3 folgen dem Gesprächsverlauf. Verdichtung passiert erst in Tabelle 1.",
+ a:"Das stimmt. Ich habe den Inhalt fast in der Reihenfolge des Gesprächs wiedergegeben. Heute würde ich die Fallanalysen direkt nach den Kategorien aus Tabelle 1 aufbauen, also Zeitgewinn, personelle Folgen, Einstiegsstellen und so weiter. Daraus folgt, dass man die beiden Fälle viel direkter vergleichen könnte.",
+ f:"Verdichten Sie Fall 2 jetzt in drei Sätzen.",
+ fa:"Foundry nutzt KI breit und investiert rund ein Viertel der Zeit in Weiterbildung. Das Team ist von 40 bis 45 auf 10 bis 12 geschrumpft, laut Moser massgeblich wegen KI. Am stärksten trifft es Einstiegsstellen, verstärkt durch Mindestlöhne für Praktika, während die obersten 10 bis 20 % der Kommunikation weiter Authentizität brauchen."},
+{q:"Die Rollenprofile in Kapitel 6 sind «abgeleitet», ohne zu zeigen wie. Das Kapitelende ist vage.",
+ v:"Berechtigt. Kapitel 6 ist eine Behauptung ohne nachvollziehbare Herleitung.",
+ a:"Das stimmt. Ich schreibe, die Profile seien aus Kapitel 3 bis 5 abgeleitet, zeige es aber nicht. Beim Junior Copywriter wäre die Linie: Werbetexte sind mit 38 % eine häufige KI-Anwendung in KMU, und Brynjolfsson et al. zeigen den Druck auf junge Leute in exponierten Berufen. Heute würde ich für jedes Profil die Quelle nennen und es mit Stelleninseraten oder WEF-Daten absichern.",
+ f:"Gibt es den «Prompt Engineer» in Schweizer KMU überhaupt?",
+ fa:"In meinen Interviews nicht als eigene Stelle. Beide Fälle zeigen eher, dass Prompten Teil bestehender Rollen wird. Das sage ich auch in 8.2: eher Verschiebung innerhalb bestehender Rollen als ganz neue Berufe."},
+{q:"Beim ersten Interview stehen zwei verschiedene Gesprächsdaten.",
+ v:"Formaler Fehler, aber leicht zu erklären. Wichtig ist, dass du es ruhig richtigstellst.",
+ a:"Das stimmt, das ist verwirrend. Das Interview war am 4. September 2026. Das Datum 11. Oktober gehört zu einer Rückfrage per Nachricht: Ich habe ihn nach der Teamgrösse gefragt, die Antwort war sieben Personen. Das steht so in meiner Prozessdokumentation. In der Arbeit habe ich das aber nicht erklärt, darum sieht es wie ein Fehler aus.",
+ f:"Warum haben Sie die Teamgrösse nicht im Interview gefragt?",
+ fa:"Ich habe nach dem Marketingteam gefragt, und er hat gesagt, dass er im Marketing allein ist. Die Gesamtgrösse der Firma brauchte ich erst später für die Einordnung nach BFS als Mikrounternehmen."},
+{q:"Die Synthese steckt im Wesentlichen in zwei Tabellen. Kategorien und Thesen tauchen dort erstmals auf.",
+ v:"Berechtigt. Tabellen sollen zusammenfassen, was der Text argumentiert. Bei dir ersetzen sie das Argument.",
+ a:"Das stimmt. Die Kategorien hätte ich in 7.1 einführen müssen und die fünf Thesen schon aus Kapitel 4 und 5 herleiten. Heute würde ich jede These im Text kurz begründen: Was sagt die Theorie, was die Studien, was die Interviews. Die Tabelle wäre dann nur noch die Übersicht.",
+ f:"Begründen Sie These 3 mündlich.",
+ fa:"Theorie: Junior-Aufgaben wie Texten und Bildbearbeitung sind stark exponiert. Studien: Brynjolfsson et al. 2026 zeigen weniger Neueinstellungen bei 22- bis 25-Jährigen, allerdings mit US-Daten. Interviews: Moser nennt es den extremsten Effekt. Darum abgesichert, aber ohne Schweizer Zahlen."},
+{q:"Die Handlungsempfehlungen sind nicht begründet.",
+ v:"Berechtigt. Drei Empfehlungen ohne Herleitung wirken wie Allgemeinplätze.",
+ a:"Das stimmt, die Begründung fehlt im Text. Sie wäre da: Erstens bewusste Grenzen, weil beide Interviewpartner KI für Markenauftritt und Verträge zurückhalten und Doshi &amp; Hauser die Homogenisierung zeigen. Zweitens Datenschutzregeln, weil laut AXA nur rund ein Drittel eine klare Regel hat, bei Mikrounternehmen 23 %. Drittens Einstiegsstellen, weil sonst die Fachleute von morgen fehlen, das zeigen Moser und Brynjolfsson et al.",
+ f:"Warum sollte ein KMU unter Kostendruck freiwillig Junioren einstellen?",
+ fa:"Kurzfristig lohnt es sich vielleicht nicht. Aber wer keine Junioren ausbildet, hat in zehn Jahren keine erfahrenen Leute. Moser sagt selbst, dass junge Leute mit KI nicht ganz so gut sind wie jemand mit Erfahrung, und Foundry hat wieder angefangen, drei Leute einzustellen."},
+{q:"Das Fazit «KI bedeutet nicht automatisch Abbau» widerspricht dem Foundry-Befund.",
+ v:"Der inhaltlich wichtigste Punkt. Dein eigener stärkster Fall zeigt rund drei Viertel weniger Personal. Das Fazit muss das tragen.",
+ a:"Das stimmt, das Fazit ist zu weich formuliert. Bei Foundry ist das Team um rund drei Viertel kleiner geworden, laut Moser massgeblich wegen KI. Richtig wäre: Bei KMU mit eigenem Marketing zeigt sich bisher kaum formeller Abbau, bei Agenturen dagegen ein deutlicher. Und der Effekt läuft vor allem über Stellen, die nicht mehr geschaffen oder nachbesetzt werden. Das schreibe ich im Fazit zwar auch, aber der erste Satz relativiert es zu stark.",
+ f:"Ist ein Team, das von 45 auf 12 schrumpft, kein Stellenabbau?",
+ fa:"Doch, das ist ein Stellenabbau, egal ob durch Entlassung oder Nichtbesetzung. Mein Punkt war, dass Umfragen nach Entlassungen fragen und diesen Abbau dann nicht sehen. Ich hätte das deutlicher sagen müssen."},
+{q:"Die kritische Reflexion ist knapp.",
+ v:"Berechtigt. 8.4 nennt vier Grenzen in wenigen Sätzen. Mündlich kannst du hier viel gutmachen.",
+ a:"Das stimmt, ich habe 8.4 am Schluss gekürzt. Zusätzlich hätte ich schreiben müssen: Moser hat 2025 selbst einen Artikel zum Thema geschrieben, er hat also eine Position, die er bestätigt sehen will. Die Transkripte sind geglättet, dabei kann sich etwas verschieben. Und ich bin als Mitgründer einer Automatisierungsfirma nicht neutral. Daraus folgt, dass die Interviews als Einschätzungen gelesen werden müssen, nicht als Fakten.",
+ f:"Wo genau hat Ihre Technologiefreundlichkeit die Arbeit beeinflusst?",
+ fa:"Vermutlich in der Hypothese und im Fazit, die beide eher optimistisch sind. Und im Kapitel 5, wo ich unbelegte positive Aussagen geschrieben habe, etwa zur Demokratisierung der Werkzeuge."},
+{q:"Viele unnötige Strichpunkte und eine schwache Einleitung zur Gliederung (1.3).",
+ v:"Formaler Punkt, kurz anerkennen und nicht verteidigen.",
+ a:"Das stimmt. 1.3 zählt die Kapitel nur auf, statt zu zeigen, warum der Aufbau zur Leitfrage führt. Die Strichpunkte nehme ich an, das ist ein Stilpunkt. Heute würde ich in 1.3 sagen, welches Kapitel welchen Teil der Leitfrage beantwortet.",
+ f:"Welches Kapitel beantwortet welchen Teil der Leitfrage?",
+ fa:"Kapitel 4 den Teil zum Abbau, Kapitel 5 und 6 den Teil zu Chancen und Tätigkeitsfeldern, Kapitel 7 prüft beides in der Praxis, Kapitel 8 führt es zusammen und prüft die Hypothese."}
+];
+
+const PFLICHT = [
+{t:"Eigene Definition von Marketing", hint:"2 bis 3 Sätze. Vorschlag, in deine Worte bringen.",
+ a:"Marketing umfasst alle Tätigkeiten, mit denen ein Unternehmen seine Kundschaft versteht, erreicht und an sich bindet: Marktforschung, Positionierung der Marke, Kommunikation und Werbung sowie die Pflege der Kundenbeziehung. In meiner Arbeit meine ich vor allem den operativen Teil, also Inhalte erstellen, Kampagnen steuern und Kundendaten auswerten. Darum verändert KI dort am meisten, weil genau diese Aufgaben gut automatisierbar sind."},
+{t:"Eher Risiko oder eher Chance?", hint:"Dein Arbeitsziel laut Vereinbarung. Klar Stellung nehmen, aufgeteilt.",
+ a:"Meine Einschätzung hängt davon ab, wer betroffen ist. Für KMU mit eigenem Marketing ist KI eher eine Chance: Eine Person kann mehr machen, Fall 1 testet 10 bis 20 Hook-Varianten und spart im Support eine Stelle, ohne jemanden zu entlassen. Für Agenturen ist es eher ein Risiko: Foundry ist um rund drei Viertel kleiner geworden. Für Erfahrene ist es eine Chance, weil Urteil, Strategie und Authentizität wichtiger werden. Für Einsteigende ist es das grösste Risiko, weil genau ihre Aufgaben wegfallen und Stellen nicht mehr geschaffen werden. Unterm Strich: für die Unternehmen eher Chance, für den Berufseinstieg eher Risiko."},
+{t:"Ehrlich korrigiertes Fazit", hint:"Inklusive Foundry-Befund.",
+ a:"KI macht Marketingaufgaben in KMU vor allem effizienter. Bei KMU mit eigenem Marketing zeigt sich bisher kaum formeller Stellenabbau. Bei Agenturen ist das anders: Foundry ist um rund drei Viertel kleiner geworden, laut Moser massgeblich wegen KI. Der Effekt läuft vor allem über Stellen, die nicht mehr geschaffen oder nachbesetzt werden, und trifft Einstiegsstellen am stärksten. Neue Berufe entstehen kaum, eher verschieben sich Aufgaben innerhalb bestehender Rollen. Meine Hypothese ist darum nur teilweise bestätigt."},
+{t:"Was die Extrempositionen hätten leisten sollen", hint:"Kritik 5.",
+ a:"Sie sollten die Bandbreite zeigen und als Prüfstein dienen: Für jede Aussage aus der Praxis kann man fragen, ob sie näher bei Abbau oder bei Chance liegt. Aus ihnen habe ich die deduktiven Kategorien abgeleitet. Was gefehlt hat: Am Ende hätte ich jede Position ausdrücklich bewerten müssen. Das Ergebnis wäre: Position 2 trifft für KMU mit eigenem Marketing eher zu, Position 1 für Agenturen und Einstiegsstellen."},
+{t:"Wie Kapitel 6 abgesichert werden könnte", hint:"Stelleninserate, WEF-Daten. Keine Zahlen erfinden.",
+ a:"Erstens mit Stelleninseraten: Ich würde über ein Jahr zählen, wie oft Begriffe wie Junior Copywriter oder Bildbearbeitung im Vergleich zu KI-bezogenen Marketingrollen ausgeschrieben werden. Zweitens mit dem WEF-Bericht, der Big-Data- und KI-Fachleute zu den am schnellsten wachsenden Berufen zählt. Drittens hätte ich in den Interviews gezielt nach jeder Rolle fragen können. Eigene Daten dazu habe ich nicht erhoben. «selbst ergänzen: falls du eine Inseratquelle nennen willst»"},
+{t:"Was ich anders machen würde", hint:"Konkret, drei Punkte.",
+ a:"Erstens früher mit den Interviewanfragen beginnen und mehr Interviews führen, darunter ein KMU mit echter Marketingabteilung. Zweitens im Interview gezielter nachfragen, vor allem ob Stellen entlassen oder nicht nachbesetzt wurden. Drittens Marketing und die Kategorien am Anfang definieren und die Quellen gegeneinander abwägen, statt sie nacheinander zusammenzufassen."},
+{t:"Wichtigste Erkenntnis", hint:"Inhaltlich und persönlich.",
+ a:"Inhaltlich: Der Effekt von KI auf Stellen zeigt sich weniger in Entlassungen als in Stellen, die gar nicht mehr entstehen, und das sehen die meisten Umfragen nicht. Persönlich: Wie schnell sich Fehler einschleichen. Ich hatte eine Studie der falschen Hochschule zugeordnet und Zahlen dem falschen Jahr. Seither prüfe ich jede Zahl an der Originalquelle, gerade wenn ich mit KI arbeite."},
+{t:"Leitfrage: Geschäftsmodelle zu Tätigkeitsfeldern", hint:"Die Vereinbarung sagt «Geschäftsmodelle», die Arbeit «Tätigkeitsfelder».",
+ a:"Ich habe das am 11. Oktober 2026 geändert. Grund: Geschäftsmodelle habe ich in den Interviews nicht erhoben. Meine Hypothese und die Interviews betreffen Tätigkeits- und Berufsfelder, also hätte ich die Frage mit «Geschäftsmodelle» gar nicht beantworten können. Ich habe es in der Prozessdokumentation festgehalten. Was ich übersehen habe: Der Titel von Kapitel 5 spricht noch von «innovativen Geschäftsmodellen». Und ich hätte die Änderung mit Herrn Kampik absprechen sollen. «selbst ergänzen: hast du sie abgesprochen?»"},
+{t:"Mein KI-Einsatz und die KI-Klausel", hint:"Ruhig, ehrlich, nichts beschönigen.",
+ a:"Die Vereinbarung erlaubte KI für Recherche, Gliederung und Textverständnis. Ich habe mehr gemacht und das offengelegt: Im Bericht in 12.3 steht, dass das Tool im Lektorat Formulierungen und ergänzende Abschnitte vorgeschlagen und die Tabellen 1 und 2 gestaltet hat. Damit bin ich über den vereinbarten Rahmen hinausgegangen. Das hätte ich vorher mit Herrn Kampik klären müssen. Was ich selbst gemacht habe: Thema und Fragestellung, beide Interviews, die Zuordnung an den Transkripten, den Inhalt der Tabellen, und jede vorgeschlagene Quelle habe ich selbst am Original geprüft."},
+{t:"Die eigene Firma aus dem Vorwort", hint:"Dieses Feld schreibst du selbst.", a:"", own:true},
+{t:"120 000: Franken oder nicht?", hint:"Ehrlichkeitsfrage. Erst die Aufnahme prüfen.",
+ a:"In 7.3 schreibe ich «rund 120 000 Franken». Im Anhang-Transkript steht «wahrscheinlich so 120'000 Franken pro Jahr». «selbst ergänzen: In der Aufnahme nachhören, ob Moser eine Währung sagt.» Falls nicht: «Moser hat keine Währung genannt. «Franken» ist beim Glätten dazugekommen, und aus «wahrscheinlich» wurde «rund». Das ist ein Fehler, ich habe in der Prozessdokumentation selbst geschrieben, dass beim Glätten ein Detail hineinkam, das so nicht gesagt wurde.»"}
+];
+
+// Satz-Test: s Satz, w Wo, b Basis, n was nichts zur Sache sagt / Schwachstelle
+const SAETZE = [
+{s:"Aufgrund dieser volkswirtschaftlichen Bedeutung entscheidet die Innovations- und Anpassungsfähigkeit der KMU wesentlich über die künftige Wettbewerbsfähigkeit des Wirtschaftsstandorts Schweiz.", w:"Kap. 2.3.1, S. 9", b:"Keine Quelle. Eigene Einschätzung, gestützt nur indirekt auf die BFS-Zahlen davor.", n:"Der Satz ist eine allgemeine Wertung. Für die Leitfrage braucht es ihn nicht."},
+{s:"Zweitens fehlen den meisten KMU eigene Data-Science-Abteilungen; die Verantwortung für digitale Tools liegt häufig bei einzelnen Marketing-Allroundern oder wird an externe Agenturen delegiert.", w:"Kap. 2.3.2, S. 9", b:"Keine Quelle (Kritik 8). Passt zu Fall 1, ist aber nicht belegt.", n:"«die meisten» und «häufig» sind Mengenangaben ohne Zahl."},
+{s:"Mitarbeitende in kleinen Teams können neue Softwarelösungen zudem ohne monatelange Change-Management-Programme direkt in ihren Arbeitsalltag integrieren.", w:"Kap. 2.3.3, S. 10", b:"Keine Quelle (Kritik 8). Eigene Annahme zur Agilität.", n:"«monatelang» ist eine Übertreibung ohne Beleg."},
+{s:"Die Grenzkosten der Content-Produktion, also die Kosten für jeden zusätzlichen Inhalt, sinken entsprechend.", w:"Kap. 3.1, S. 11", b:"Ökonomische Logik. Gestützt durch die AXA-Nutzungszahlen (Werbetexte 38 %) und Fall 1 (10 bis 20 Hook-Varianten).", n:"Nichts überflüssig. Gute Stelle, um Fachbegriff Grenzkosten zu zeigen."},
+{s:"Für Schweizer KMU liegt der besondere Wert darin, dass Kundendaten, die oft seit Jahren ungenutzt in CRM-Systemen liegen, erstmals systematisch ausgewertet werden können.", w:"Kap. 3.2, S. 12", b:"Keine Quelle (Kritik 8).", n:"«oft seit Jahren ungenutzt» ist eine Behauptung. Belegt ist nur: 24 % nutzen KI für personalisierte Werbung (AXA 2025)."},
+{s:"Das senkt zwar Streuverluste, kostet aber ein Stück direkte Kontrolle über die eigenen Werbeausgaben.", w:"Kap. 3.3, S. 12", b:"Zum Verfahren Smart Bidding gibt es eine Quelle (Google), die Wertung ist eigene Einschätzung.", n:"Die Wertung braucht eine Kennzeichnung als eigene Einschätzung."},
+{s:"Der Internationale Währungsfonds kam 2024 zum Schluss, dass weltweit fast 40 % der Beschäftigung KI-exponiert seien.", w:"Kap. 4.1, S. 14", b:"Cazzaniga et al. (2024), IWF. In Industrieländern rund 60 %.", n:"Nichts überflüssig. Wichtig: exponiert heisst nicht wegfallend."},
+{s:"Die naheliegende These lautet deshalb, dass gerade Einstiegspositionen unter Druck geraten, also jene Stellen, über die Berufseinsteigerinnen und -einsteiger traditionell in den Marketingberuf hineinwachsen.", w:"Kap. 4.1, S. 14", b:"These, danach gestützt durch Brynjolfsson, Chandar &amp; Chen (2026) mit US-Daten.", n:"«naheliegend» ist Wertung. Die Begründung folgt erst danach."},
+{s:"Werden Kernkompetenzen wie das Verfassen überzeugender Werbetexte oder die visuelle Markengestaltung vollständig an KI-Systeme ausgelagert, droht ein schleichender Verlust von Fähigkeiten im eigenen Unternehmen, eine sogenannte Dequalifizierung («Deskilling»).", w:"Kap. 4.3, S. 16", b:"Gestützt durch Lee et al. (2025), 319 Wissensarbeitende.", n:"«schleichend» ist bildhaft. Lee et al. messen kritisches Denken, nicht direkt Fähigkeitsverlust im Unternehmen."},
+{s:"Die vielleicht grösste ökonomische Folge der KI-Entwicklung: Werkzeuge, die früher nur Grosskonzernen mit eigenen Marketingabteilungen und grossen Werbebudgets zur Verfügung standen, werden für alle zugänglich.", w:"Kap. 5.1, S. 17", b:"Keine Quelle (Kritik 8). Eigene Kernthese von Extremposition 2.", n:"«die vielleicht grösste» ist eine Wertung ohne Vergleich."},
+{s:"Für kleine Unternehmen mit knappem Marketingbudget hat das eine konkrete Folge: Marktzugang und Sichtbarkeit hingen früher vor allem vom verfügbaren Kapital ab, heute lassen sie sich zunehmend auch durch den geschickten Einsatz von KI-Werkzeugen erreichen.", w:"Kap. 5.1, S. 17", b:"Keine Quelle (Kritik 8 und 9). Die Annahme «knappes Budget» wird nicht hinterfragt.", n:"«geschickter Einsatz» bleibt unbestimmt. Was genau ist geschickt?"},
+{s:"Technologische Umbrüche vernichten selten ganze Branchen; meist verschieben sie die Wertschöpfung auf eine neue Ebene.", w:"Kap. 5.2, S. 17", b:"Keine Quelle für diesen Satz. Der WEF-Bericht danach belegt nur die wachsenden Berufe.", n:"Ironisch: The Mill hat laut Moser geschlossen. Ein Gegenbeispiel aus der eigenen Arbeit."},
+{s:"Auch die Studie von HWZ und Swisscom und die Raiffeisen-Mittelstandstudie stützen die Innovationshypothese, allerdings mit unterschiedlichem Fokus.", w:"Kap. 5.3, S. 18", b:"HWZ/Swisscom (2025), Raiffeisen (2026).", n:"«Innovationshypothese» ist nirgends definiert (Kritik 6)."},
+{s:"Die Profile sind aus den in Kapitel 3 bis 5 dargestellten Anwendungsfeldern und Studien abgeleitet.", w:"Kap. 6, S. 19", b:"Verweis, aber die Herleitung wird nicht gezeigt (Kritik 13).", n:"«abgeleitet» behauptet ein Verfahren, das nicht sichtbar ist."},
+{s:"Das Marketingberufsfeld bewegt sich nicht in einem einfachen Nullsummenspiel zwischen wegfallenden und neuen Stellen.", w:"Kap. 6.3, S. 20", b:"Eigene Schlussfolgerung aus Kapitel 6.", n:"«Nullsummenspiel» klingt gut, sagt aber nicht, in welche Richtung es geht. Vage (Kritik 13)."},
+{s:"Sie erlaubt einen kontrastierenden Fallvergleich, aber keine statistisch verallgemeinerbaren Aussagen.", w:"Kap. 7.1, S. 21", b:"Methodische Begründung der Fallauswahl.", n:"Nichts überflüssig. Guter Satz für Methodenfragen."},
+{s:"Das Team des Unternehmens umfasst nach Angaben des Interviewpartners insgesamt sieben Personen (Interviewpartner 1, persönliche Kommunikation, 11. Oktober 2026).", w:"Kap. 7.2, S. 22", b:"Rückfrage vom 11. Oktober 2026, nicht das Interview vom 4. September (Kritik 14).", n:"Das Datum erklärt sich im Text nicht."},
+{s:"Rund ein Viertel der Arbeitszeit seines Teams fliesst inzwischen in die laufende Weiterbildung (Upskilling).", w:"Kap. 7.3, S. 23", b:"Moser, Interview 10.9.2026. Im Transkript: «etwa 25 Prozent der Zeit».", n:"Nichts überflüssig. Starke Zahl."},
+{s:"Im Gespräch entstand beim Verfasser der Eindruck, dass vor allem frei werdende Stellen nicht mehr besetzt wurden.", w:"Kap. 7.3, S. 23", b:"Kein Beleg im Transkript, darum als Eindruck gekennzeichnet.", n:"Ehrlich gekennzeichnet, aber genau hier fehlt die Nachfrage im Interview."},
+{s:"Bei Foundry hingegen ist das Team, massgeblich wegen KI, um rund drei Viertel kleiner geworden.", w:"Kap. 7.4, S. 26", b:"Moser: von 40 bis 45 auf 10 bis 12, «aufgrund von KI».", n:"Nichts überflüssig. Widerspricht dem Fazit 9.1 (Kritik 17)."},
+{s:"Eine Aussage gilt im Folgenden nur dann als gut abgesichert, wenn mindestens zwei der drei Quellenarten übereinstimmen und keine klar widerspricht.", w:"Kap. 8.1, S. 29", b:"Deine Triangulationsregel.", n:"Nichts überflüssig. Nachfrage möglich: Was heisst «klar»?"},
+{s:"Der zweite Teil, wonach neue, stärker auf Strategie und Kreativität ausgerichtete Berufsfelder entstehen, wird nur teilweise bestätigt.", w:"Kap. 8.2, S. 29", b:"Tabelle 2, These 4: WEF und AXA teilweise, Interviews eher Verschiebung in bestehenden Rollen.", n:"Nichts überflüssig."},
+{s:"Drittens sollten KMU und Agenturen auch unter KI-bedingtem Kostendruck gezielt in Einstiegspositionen investieren.", w:"Kap. 8.3, S. 30", b:"Empfehlung ohne Begründung im Text (Kritik 16).", n:"«gezielt» bleibt offen. Wie genau?"},
+{s:"Das bedeutet aber nicht automatisch einen generellen Abbau von Arbeitsplätzen.", w:"Kap. 9.1, S. 32", b:"Stützt sich auf AXA und Fall 1, nicht auf Foundry.", n:"Relativiert den Foundry-Befund zu stark (Kritik 17)."},
+{s:"Die Tabellen 1 und 2 hat das Tool auf Grundlage meiner Interviewauswertung gestaltet.", w:"Kap. 12.3, S. 39", b:"Dein KI-Bericht.", n:"Heikel im Bezug zur KI-Klausel. Antwort bereit haben (Teil «Pflicht»)."}
+];
+
+// Fragen: g Gruppe, q, a, f Nachfrage, fa
+const FRAGEN = [
+// Theorie
+{g:"Theorie", q:"Warum kommen Frey &amp; Osborne auf 47 %, Arntz et al. aber nur auf rund 9 %?", a:"Frey &amp; Osborne bewerten ganze Berufe: Ist ein Beruf überwiegend automatisierbar, zählt er ganz. Arntz, Gregory und Zierahn schauen auf einzelne Tätigkeiten. Fast jeder Beruf hat Tätigkeiten, die schwer zu automatisieren sind, deshalb ist der Anteil ganzer Stellen viel kleiner. Die 9 % sind der Durchschnitt von 21 OECD-Ländern.", f:"Welchen Ansatz halten Sie für Ihre Frage für passender?", fa:"Den tätigkeitsbasierten. Meine Interviews zeigen genau das: Einzelne Aufgaben fallen weg, zum Beispiel Skriptvarianten oder Support, die Rolle bleibt aber."},
+{g:"Theorie", q:"Was heisst «KI-exponiert» und warum ist das nicht dasselbe wie «fällt weg»?", a:"Exponiert heisst, dass KI einen Teil der Aufgaben übernehmen oder verändern kann. Das kann Ersatz bedeuten, aber auch Unterstützung. Der IWF sagt selbst, dass Exposition auch Produktivitätsgewinne bringen kann.", f:"Wie viele Stellen sind laut IWF exponiert?", fa:"Weltweit fast 40 %, in Industrieländern rund 60 % (Cazzaniga et al., 2024)."},
+{g:"Theorie", q:"Was ist der Unterschied zwischen Automation und Augmentation?", a:"Die Unterscheidung stammt von Brynjolfsson (2022). Automation heisst, KI imitiert und ersetzt menschliche Fähigkeiten. Augmentation heisst, KI erweitert sie. Fall 1 ist ein Beispiel für Augmentation: Er macht mit KI mehr Varianten, statt dass jemand ersetzt wird.", f:"Ist der Support-Chatbot von Fall 1 Automation oder Augmentation?", fa:"Eher Automation. Er ersetzt eine Stelle, die sonst geschaffen worden wäre. Niemand wurde entlassen, aber die Stelle entsteht nicht."},
+{g:"Theorie", q:"Was sagen Acemoglu und Restrepo (2019)?", a:"Automatisierung verdrängt Arbeit bei bestehenden Aufgaben, gleichzeitig entstehen neue Aufgaben, bei denen Menschen einen Vorteil haben. Wie sich die Beschäftigung entwickelt, hängt vom Verhältnis der beiden ab.", f:"Wo sehen Sie in Ihren Fällen neue Aufgaben?", fa:"Bei Foundry das Upskilling, rund 25 % der Zeit, und die Arbeit an Auffindbarkeit in KI-Suchen. Bei Fall 1 das Testen und Auswerten vieler Varianten."},
+{g:"Theorie", q:"Was zeigt die Studie von Brynjolfsson, Chandar &amp; Chen (2026)?", a:"Mit Lohndaten von ADP aus den USA zeigt sie, dass die Beschäftigung von 22- bis 25-Jährigen in stark KI-exponierten Berufen hinter weniger exponierten Berufen zurückbleibt. Der Effekt läuft vor allem über weniger Einstellungen, nicht über Entlassungen.", f:"Kann man das auf die Schweiz übertragen?", fa:"Nicht direkt. Darum ist These 3 in meiner Tabelle 2 zwar abgesichert, aber ohne Schweizer Zahlen. Moser bestätigt die Richtung aus der Praxis."},
+{g:"Theorie", q:"Was zeigt die Feldstudie von Brynjolfsson, Li &amp; Raymond (2025)?", a:"Über 5000 Kundendienstmitarbeitende mit KI-Assistent lösten rund 15 % mehr Anfragen pro Stunde. Am meisten profitierten die weniger Erfahrenen.", f:"Widerspricht das nicht Ihrer These, dass Einsteiger verlieren?", fa:"Spannender Punkt. Wer schon eine Stelle hat, profitiert als Einsteiger. Aber wenn die Erfahrenen mit KI mehr schaffen, werden weniger neue Einsteiger eingestellt. Beides kann gleichzeitig stimmen."},
+{g:"Theorie", q:"Was sagt der WEF Future of Jobs Report 2025?", a:"KI und Informationsverarbeitung sollen bis 2030 rund 11 Millionen Stellen schaffen und rund 9 Millionen verdrängen. Big-Data- und KI-Fachleute gehören zu den am schnellsten wachsenden Berufen.", f:"Was heisst das für Marketing in KMU?", fa:"Direkt sagt der Bericht dazu nichts, er ist weltweit und über alle Branchen. Ich nutze ihn als Hinweis für Extremposition 2, nicht als Beleg für Schweizer KMU."},
+{g:"Theorie", q:"Was ist Goldman Sachs' Schätzung von 2023 und warum steht sie in der Arbeit?", a:"Rund 300 Millionen Vollzeitstellen weltweit sind exponiert, rund zwei Drittel der Berufe in den USA teilweise betroffen. Ich habe sie eingefügt, damit Extremposition 1 in ihrer stärksten Form erscheint.", f:"Wer hat Ihnen diese Quelle vorgeschlagen?", fa:"Das KI-Tool hat sie vorgeschlagen, so steht es in meinem KI-Raster. Ich habe die Studie selbst am Original geprüft."},
+{g:"Theorie", q:"Wie definiert das BFS KMU?", a:"Unter 250 Mitarbeitende. Mikrounternehmen 1 bis 9, kleine 10 bis 49, mittlere 50 bis 249. Sie machen über 99 % der Unternehmen aus und stellen rund zwei Drittel der Arbeitsplätze.", f:"Ist Foundry ein KMU?", fa:"Mit 10 bis 12 Mitarbeitenden heute ja, ein kleines Unternehmen. Früher mit 40 bis 45 auch."},
+{g:"Theorie", q:"Was ist generative KI und wie funktioniert ein Sprachmodell vereinfacht?", a:"Generative KI erzeugt neue Inhalte wie Text oder Bild. Ein Sprachmodell zerlegt Text in Tokens und berechnet Schritt für Schritt, welches Token mit welcher Wahrscheinlichkeit als Nächstes kommt. Die Transformer-Architektur von 2017 stellt über Self-Attention Bezüge zwischen allen Wörtern her.", f:"Warum halluzinieren Sprachmodelle?", fa:"Weil sie nach Wahrscheinlichkeit arbeiten, nicht nach Wahrheit. Was plausibel klingt, muss nicht stimmen (Ji et al., 2023)."},
+{g:"Theorie", q:"Was ist Homogenisierung und welche Studie stützt das?", a:"Wenn alle dieselben Modelle nutzen, gleichen sich die Inhalte verschiedener Marken an. Doshi und Hauser (2024) zeigen mit GPT-4: Kurzgeschichten mit KI-Hilfe wurden als kreativer bewertet, waren aber einander ähnlicher.", f:"Wie gehen Ihre Interviewpartner damit um?", fa:"Beide halten KI bewusst zurück, wo die Marke zählt. Fall 1 bei Rechnungen im eigenen Design, Moser bei den obersten 10 bis 20 % der Kommunikation."},
+{g:"Theorie", q:"Was ist Dequalifizierung und welche Quelle nutzen Sie?", a:"Der schleichende Verlust von Fähigkeiten, wenn man Kernkompetenzen an KI auslagert. Lee et al. (2025) befragten 319 Wissensarbeitende: Hohes Vertrauen in KI geht mit weniger kritischem Denken einher.", f:"Ist das ein Kausalzusammenhang?", fa:"Nein, es ist eine Befragung, also ein Zusammenhang. Ob das Vertrauen das kritische Denken senkt, kann sie nicht beweisen."},
+{g:"Theorie", q:"Was zeigen die AXA-Studien über drei Jahre?", a:"Zeitgewinne bei 57 % der Nutzer 2025, aber kaum Personalverzicht: 2 % 2025, 12 % erwarten es 2026. 47 % erwarten 2026 Zeitersparnis ohne Wirkung auf die Stellen. Die Werte sind über drei Jahre stabil.", f:"Was misst die AXA-Studie nicht?", fa:"Sie fragt über alle Abteilungen, nicht nur Marketing. Und sie fragt nach Personalverzicht, aber nicht nach Stellen, die gar nicht erst geschaffen werden."},
+{g:"Theorie", q:"Was zeigen die HSLU-Befragungen (Stutz)?", a:"2023 hatte knapp ein Drittel der Marketing- und Kommunikationsfachleute keine Erfahrung mit generativer KI. 2024 nutzten 95 % ChatGPT und 42 % Copilot. GenKI-Literacy wird entscheidend, aber Unternehmen bieten zu wenig Weiterbildung an.", f:"Warum ist die HSLU für Sie wichtig?", fa:"Weil sie die einzige meiner Schweizer Studien ist, die gezielt Marketing- und Kommunikationsfachleute befragt."},
+{g:"Theorie", q:"Was sagen HWZ/Swisscom und Raiffeisen?", a:"HWZ/Swisscom 2025: generative KI und Datenanalyse werden am häufigsten genutzt, Hürden sind Fachkräftemangel, Regulierung, Modellgenauigkeit und Vertrauen. Raiffeisen 2026: Vorteile sind Automatisierung mit 47 % und Produktivität mit 37 %. Raiffeisen 2024: weniger als ein Viertel erwartet überhaupt Stellenabbau.", f:"Im Literaturverzeichnis heisst die Raiffeisen-Quelle 2026 «Mittelstandstudie 2024». Was stimmt?", fa:"«selbst ergänzen: Quelle prüfen.» Ehrliche Antwort: Das muss ich am Original nachprüfen. In der Schlussdurchsicht habe ich Medienmitteilung und Studienseite getrennt, dabei kann der Titel falsch übernommen worden sein."},
+{g:"Theorie", q:"Welche rechtlichen Risiken nennen Sie?", a:"Urheberrecht: In der Schweiz sind nur von Menschen geschaffene Werke geschützt. Datenschutz: Das DSG gilt seit dem 1. September 2023 direkt für KI. Haftung: Air Canada musste 2024 für eine falsche Auskunft ihres Chatbots einstehen.", f:"Wie viele KMU haben eine Datenschutzregel?", fa:"Laut AXA 2025 nur rund ein Drittel, bei Mikrounternehmen mit 5 bis 9 Mitarbeitenden 23 %."},
+// Methode
+{g:"Methode", q:"Warum haben Sie qualitative Interviews gewählt und keine Umfrage?", a:"Die Umfragen gibt es schon, zum Beispiel AXA. Was fehlt, ist das Wie: Wie verändert sich die Arbeit konkret? Das kann ein Interview zeigen. Und tatsächlich kamen Dinge heraus, die keine Umfrage erfasst, etwa die Praktika-Mindestlöhne.", f:"Was ist der Preis dieser Wahl?", fa:"Zwei Interviews sind nicht verallgemeinerbar. Sie erlauben einen kontrastierenden Fallvergleich, keine statistischen Aussagen."},
+{g:"Methode", q:"Erklären Sie die qualitative Inhaltsanalyse nach Mayring.", a:"Man wertet Texte, hier die Transkripte, systematisch mit einem Kategoriensystem aus. Die Kategorien kommen aus der Theorie, also deduktiv, oder aus dem Material, also induktiv. Dann ordnet man die Aussagen den Kategorien zu. Ich habe in Anlehnung an Mayring gearbeitet, also vereinfacht.", f:"Was heisst bei Ihnen «in Anlehnung»?", fa:"Ich habe keine formalen Kodierregeln oder Ankerbeispiele geschrieben und allein kodiert. Ich habe die Grundidee übernommen: Kategorien bilden und Aussagen zuordnen."},
+{g:"Methode", q:"Welche Ihrer Kategorien ist induktiv und warum?", a:"«Nebenwirkungen». Dinge wie mehr Bürokratie durch KI-geprüfte Verträge oder sinkende Textqualität kamen in keiner Theorie vor, sondern erst im Gespräch.", f:"Nennen Sie eine Nebenwirkung aus dem Moser-Interview.", fa:"Ein Feedback zu einem Vertrag war acht Seiten lang, doppelt so lang wie der Vertrag selbst, weil es mit KI erstellt wurde. Diese Zeit bezahlt niemand."},
+{g:"Methode", q:"Was ist Triangulation in Ihrer Arbeit?", a:"Ich habe drei Quellenarten verglichen: Theorie, Studien und Interviews. Eine Aussage gilt als abgesichert, wenn mindestens zwei übereinstimmen und keine klar widerspricht.", f:"Ist die Regel nicht zu weich?", fa:"Mit nur zwei Interviews ist sie eher weich, ja. Darum habe ich bei These 3 dazugeschrieben, dass Schweizer Zahlen fehlen. Strenger wäre, alle drei Quellenarten zu verlangen."},
+{g:"Methode", q:"Wie haben Sie die Interviewpartner ausgewählt?", a:"Kriterien waren operative Erfahrung mit KI und unterschiedliche Perspektiven: einmal die Innensicht eines Mikrounternehmens, einmal die Aussensicht einer Agentur, die viele Kunden sieht. Geplant waren zwei bis drei, zustande kamen zwei, weil die Terminfindung schwierig war.", f:"Ist das nicht einfach eine Gelegenheitsauswahl?", fa:"Teilweise ja. Ich habe genommen, wer zugesagt hat. Den Kontrast habe ich aber bewusst gesucht."},
+{g:"Methode", q:"Was heisst «geglättet transkribiert» und welches Risiko hat das?", a:"Füllwörter, Wiederholungen und Versprecher habe ich entfernt und den Satzbau leicht angepasst, ohne den Inhalt zu ändern. Das Risiko: Beim Glätten verschiebt sich etwas. Das ist mir selbst passiert, ein Detail kam hinein, das so nicht gesagt wurde.", f:"Welches Detail?", fa:"«selbst ergänzen: Welches Detail meinst du in der Prozessdokumentation? Falls es die Währung bei den 120 000 ist, sag das.»"},
+{g:"Methode", q:"Was ist soziale Erwünschtheit und was haben Sie dagegen gemacht?", a:"Interviewte antworten so, wie es gut ankommt. Dagegen habe ich neutral formulierte Fragen gestellt und zugesichert, sensible Angaben zu anonymisieren. Fall 1 wollte anonym bleiben.", f:"Wo könnte Moser sozial erwünscht geantwortet haben?", fa:"Möglich bei Aussagen, die seinen Artikel von 2025 bestätigen. Als Agenturchef hat er auch ein Interesse, die Branche als innovativ darzustellen."},
+{g:"Methode", q:"Warum haben Sie die Fragen an Moser auf seinem Artikel aufgebaut?", a:"Er hatte 2025 in m&amp;k den Artikel «KI, or not to be» über die Agenturbranche geschrieben. So konnte ich prüfen, wie er seine Einschätzungen heute sieht, zum Beispiel zu The Mill oder den Einstiegsstellen.", f:"Hat das nicht zu Suggestivfragen geführt?", fa:"Teilweise. Einige Fragen beginnen mit «Du schreibst auch, dass …». Damit gebe ich die Richtung vor. Offener wäre «Wie erlebt ihr …» gewesen."},
+{g:"Methode", q:"Was war der Aufbau Ihres Leitfadens?", a:"12 Fragen in 4 Blöcken: Unternehmen und Tools, operative Veränderungen und Zeitgewinn, personelle Folgen, Zukunft. Der Block zu den Stellen war der Kernblock, weil er die Leitfrage direkt betrifft.", f:"Welche Frage fehlte?", fa:"Die direkte Frage, ob Stellen gestrichen oder nur nicht neu besetzt wurden, mit Zahlen. Genau die hätte meinen Hauptbefund belegt."},
+{g:"Methode", q:"Warum fehlt ein KMU mit echter Marketingabteilung?", a:"Der Zugang war schwierig, die Terminfindung mit Führungspersonen hat lange gedauert, die Interviews kamen erst im September. Ich habe dann bewusst eine Agentur als Kontrastfall genommen.", f:"Was würde ein solcher dritter Fall wahrscheinlich zeigen?", fa:"Das kann ich nicht belegen. Ich würde vermuten, dass sich dort Aufgaben verschieben und Stellen eher nicht nachbesetzt werden. Aber das wäre Spekulation."},
+{g:"Methode", q:"Was bedeutet «Trichterlogik» in Ihrem Aufbau?", a:"Von der breiten Basis zum konkreten Fall: zuerst Theorie und Studien, dann die Interviews. So kann ich die Interviewergebnisse an einem Rahmen messen.", f:"Warum kommt Kapitel 6 vor den Interviews?", fa:"Herr Kampik hat im 1. Kolloquium angeregt, zuerst die Marketingstellen in KMU zu zeigen. Die Interviews gleichen sie dann mit der Praxis ab."},
+// Interviews
+{g:"Interviews", q:"Fassen Sie Fall 1 in drei Sätzen zusammen.", a:"Webdesign- und E-Commerce-Firma mit sieben Leuten, der Gründer macht das Marketing allein. Er nutzt KI vor allem für Skripte mit 10 bis 20 Hook-Varianten und im Support. Es wurde niemand entlassen, aber die Support-Automatisierung ersetzt eine Stelle, die sonst nötig gewesen wäre.", f:"Wo setzt er KI bewusst nicht ein?", fa:"Bei Rechnungen, weil ihm das eigene Design wichtig ist, und bei NDAs."},
+{g:"Interviews", q:"Was sagt Moser zu den Einstiegsstellen?", a:"Er nennt es den extremsten Effekt von allem, ein gesellschaftliches Thema. Die Bewerbungen sind stark gestiegen, er bekommt etwa 20 Spontanbewerbungen pro Tag. Dazu kommt, dass Praktika vor allem in Deutschland stark reguliert wurden, mit Mindestlöhnen.", f:"Warum ist der Punkt mit den Mindestlöhnen wichtig?", fa:"Weil die Theorie ihn nicht kennt. Er zeigt, dass nicht nur KI den Druck auf Junior-Stellen erhöht, sondern auch Regulierung. Ich kann also nicht alles auf KI zurückführen."},
+{g:"Interviews", q:"Wie ist das Team von Foundry geschrumpft und warum?", a:"Von 40 bis 45 auf heute 10 bis 12, also um rund drei Viertel. Laut Moser hat KI massgeblich dazu beigetragen. Ob durch Entlassungen oder Nichtbesetzung, sagt er nicht.", f:"Woher kommt dann Ihr «Eindruck» der Nichtbesetzung?", fa:"Aus dem Gespräch, aber im Transkript steht es nicht. Darum habe ich es ausdrücklich als meinen Eindruck gekennzeichnet."},
+{g:"Interviews", q:"Was sagt Moser zur Authentizität?", a:"In den obersten 10 bis 20 % der Kommunikation braucht es weiter echte Produktionen und Authentizität, selbst KI-Firmen machen echt gedrehte Kampagnen. In den unteren rund 80 % wird die Qualität mit KI besser, weil sich nicht jede Pizzeria eine Top-Produktion leisten konnte.", f:"Was heisst das für Ihre Leitfrage?", fa:"Dass sich der Markt teilt: oben bleibt menschliche Arbeit wertvoll, unten wird sie günstiger und ersetzbar. Das trifft Agenturen, die im mittleren Bereich produzieren."},
+{g:"Interviews", q:"Was ist der Notizblock-Tag bei Foundry?", a:"Bei einem Projekt hatten sie sich mit KI verrannt. Dann haben sie einen Tag ohne Computer und Geräte gemacht, nur Notizblock und Stift, und damit einen Durchbruch geschafft.", f:"Was belegt diese Anekdote?", fa:"Nichts Allgemeines, es ist ein Einzelfall. Sie illustriert aber das Risiko der Homogenisierung und dass eigenes Denken vor dem Prompten wichtig bleibt, «shit in, shit out»."},
+{g:"Interviews", q:"Wie viel investiert Foundry in KI?", a:"Rund 25 % der Arbeitszeit fliessen in Upskilling. Das KI-Lizenzbudget liegt laut Arbeit bei rund 120 000 pro Jahr.", f:"120 000 was?", fa:"«selbst ergänzen nach Prüfung der Aufnahme.» In der Arbeit steht Franken. Im Transkript sagt er «wahrscheinlich so». Wenn die Währung beim Glätten dazukam, sag das offen."},
+{g:"Interviews", q:"Was sagt Moser zur Abhängigkeit von KI-Anbietern?", a:"Er nennt sie eine grosse Gefahr, die er aber nicht lösen kann und die alle betrifft, auch grosse Firmen wie die UBS mit eigener Enterprise-Lösung.", f:"Und Fall 1?", fa:"Er hat sich ebenfalls Gedanken dazu gemacht, sieht den heiklen Punkt aber eher darin, dass KI irgendwann sehen und denken kann, zum Beispiel in Robotern. Dann gehe die Automatisierung noch einen grossen Schritt weiter."},
+{g:"Interviews", q:"Was sagt Moser zum Insourcing?", a:"Firmen wie On oder Digitec Galaxus holen Marketing ins Haus, nicht um zu sparen, sondern um besser zu werden. Bei Planted hat Foundry die ersten zwei Jahre als erweitertes Marketingteam gearbeitet, dann hat Planted schrittweise intern übernommen.", f:"Was heisst das für Agenturen?", fa:"Dass ihr Geschäft unter doppeltem Druck steht: KI macht Produktion billiger, und starke Kunden holen das Marketing ins Haus."},
+{g:"Interviews", q:"Welche Kompetenzen nennen Ihre Interviewpartner als wichtig?", a:"Fall 1: Recherchefähigkeit, also verstehen, wie KI funktioniert und wie man zuverlässige Informationen beschafft. Moser: Agilität, Leidenschaft und Fachwissen, zum Beispiel über Markenarchetypen nach C. G. Jung.", f:"Was haben die beiden gemeinsam?", fa:"Beide sagen, dass Grundlagen wichtig bleiben. Das Tool ist austauschbar, das Urteil nicht."},
+{g:"Interviews", q:"Wo widersprechen sich Ihre beiden Fälle?", a:"Bei den personellen Folgen: Fall 1 hat keinen Abbau, Foundry rund drei Viertel weniger Personal. Das liegt an der Rolle: Ein KMU macht sein Marketing effizienter, eine Agentur verkauft genau die Arbeit, die KI billiger macht.", f:"Welcher Fall ist typischer für Schweizer KMU?", fa:"Fall 1, weil die meisten KMU Mikrounternehmen sind und kein grosses Marketingteam haben. Foundry zeigt aber, wo Arbeitsplätze im Marketing tatsächlich verschwinden."},
+{g:"Interviews", q:"Was meint Moser mit «shit in, shit out»?", a:"Wer ohne eigene Gedanken und Strategie promptet, bekommt nur mehr Mist heraus. Er motiviert sein Team, zuerst selbst zu denken und dann KI einzusetzen.", f:"Passt das zu einer Quelle in Ihrer Arbeit?", fa:"Ja, zu Lee et al. (2025): Hohes Vertrauen in KI geht mit weniger kritischem Denken einher."},
+// Synthese/Fazit
+{g:"Synthese", q:"Beantworten Sie Ihre Leitfrage in 60 Sekunden.", a:"KI führt im Marketing von Schweizer KMU bisher nicht primär zu Abbau, sondern zu einer Verschiebung von Aufgaben. Sie wirkt vor allem als Augmentation. Der Beschäftigungseffekt zeigt sich weniger in Entlassungen als in Stellen, die nicht geschaffen oder nachbesetzt werden. Agenturen und Einsteigende trifft es deutlich stärker, Foundry ist um rund drei Viertel kleiner. Neue Berufe entstehen kaum, eher verschieben sich Rollen.", f:"Und «primär Abbau» oder «primär Chancen»?", fa:"Für KMU mit eigenem Marketing primär Chancen, für Agenturen und den Berufseinstieg eher Abbau."},
+{g:"Synthese", q:"Ist Ihre Hypothese bestätigt?", a:"Teilweise. Der erste Teil, effizienter ohne formellen Abbau, ist für KMU mit internem Marketing abgesichert, nicht für Agenturen. Der zweite Teil, neue strategische Berufsfelder, nur teilweise: Die Interviews zeigen eher Verschiebungen in bestehenden Rollen.", f:"Was heisst «formell» in Ihrer Hypothese?", fa:"Keine Entlassungen. Genau dieses Wort ist die Schwäche: Ein Abbau über Nichtbesetzung ist kein formeller Abbau, aber trotzdem weniger Arbeit für Menschen."},
+{g:"Synthese", q:"Was ist Ihr wichtigster Befund?", a:"Die Auswirkungen zeigen sich weniger in Entlassungen als in Stellen, die nicht mehr geschaffen oder nachbesetzt werden. Das erklärt, warum Umfragen wie AXA kaum Abbau zeigen, während Foundry viel kleiner ist und Junge weniger eingestellt werden.", f:"Wie würden Sie das messen?", fa:"Mit einer Befragung von Marketingverantwortlichen, die ausdrücklich nach nicht nachbesetzten und nicht geschaffenen Stellen fragt, oder mit Schweizer Arbeitsmarktdaten zu Einstiegsstellen. Das steht als weiterführende Frage in 9.2."},
+{g:"Synthese", q:"Nennen Sie die fünf Thesen aus Tabelle 2.", a:"Eins: KI macht Aufgaben effizienter, abgesichert. Zwei: kaum formeller Abbau, abgesichert für KMU mit internem Marketing, nicht für Agenturen. Drei: Einstiegsstellen unter Druck, abgesichert ohne Schweizer Zahlen. Vier: neue strategische Berufsfelder, teilweise. Fünf: Risiken für Marke, Kompetenzen und Daten, abgesichert.", f:"Welche These ist am schwächsten?", fa:"These 4. Theorie und WEF sprechen dafür, aber meine Interviews zeigen keine neuen Berufe, nur veränderte Rollen."},
+{g:"Synthese", q:"Ihr Fazit sagt «nicht automatisch Abbau». Foundry hat drei Viertel weniger Leute. Wie passt das?", a:"Es passt nicht gut, das Fazit ist zu weich. Richtig wäre: Für KMU mit eigenem Marketing zeigt sich bisher kaum formeller Abbau, für Agenturen ein deutlicher. Das muss im Fazit klar stehen.", f:"Warum haben Sie es so formuliert?", fa:"Ich wollte zeigen, dass die Umfragen keinen grossen Abbau zeigen. Dabei habe ich meinen eigenen stärksten Fall zu wenig gewichtet. Vielleicht hat da auch meine eher optimistische Sicht mitgespielt."},
+{g:"Synthese", q:"Warum sind Agenturen stärker betroffen als KMU mit eigenem Marketing?", a:"Eine Agentur verkauft genau die Produktions- und Rechercheaufgaben, die KI billiger macht. Ein KMU nutzt KI, um die eigene Arbeit zu entlasten. Dazu kommt Insourcing und, laut Moser, Budgets, die nur noch ein Bruchteil sind.", f:"Gilt das für alle Agenturen?", fa:"Das kann ich mit einem Fall nicht sagen. Moser selbst sagt, die obersten 10 bis 20 % brauchen weiter echte Produktionen. Agenturen in diesem Segment könnten weniger betroffen sein."},
+{g:"Synthese", q:"Welche Handlungsempfehlungen geben Sie und wie begründen Sie sie?", a:"Erstens KI gezielt für Repetitives und bewusste Grenzen, weil beide Interviewpartner das tun und Homogenisierung droht. Zweitens interne Datenschutzregeln, weil nur rund ein Drittel der KMU eine hat. Drittens in Einstiegsstellen investieren, weil sonst die Fachleute von morgen fehlen.", f:"Welche Empfehlung würden Sie streichen?", fa:"Keine streichen, aber die dritte ist am schwierigsten umzusetzen, weil sie kurzfristig Geld kostet. Ich würde sie an Agenturen und grössere KMU richten."},
+{g:"Synthese", q:"Was sind die Grenzen Ihrer Arbeit?", a:"Nur zwei Interviews, Umfragen über alle Abteilungen statt nur Marketing, ein Thema, das sich sehr schnell verändert, und meine eigene technologiefreundliche Perspektive als Mitgründer einer Automatisierungsfirma.", f:"Welche Grenze wiegt am schwersten?", fa:"Dass keiner meiner Fälle eine Marketingabteilung hat, obwohl die Leitfrage danach fragt."},
+{g:"Synthese", q:"Was wäre die nächste Forschungsfrage?", a:"Wie viele Einstiegsstellen im Schweizer Marketing seit generativer KI nicht mehr geschaffen werden. Dafür bräuchte es Schweizer Arbeitsmarktdaten oder eine gezielte Befragung von Marketingverantwortlichen.", f:"Und eine längerfristige Frage?", fa:"Wie sich die Homogenisierung langfristig auf die Unterscheidbarkeit von Marken auswirkt. Das steht auch in 9.2."},
+// Reflexion/KI
+{g:"Reflexion/KI", q:"Wofür haben Sie KI eingesetzt?", a:"Claude für Planung, Quellenprüfung, Vorschläge für ergänzende Quellen, zum Lernen der Methode nach Mayring, für einzelne Interviewfragen, beim Ordnen der Aussagen, für Rückmeldungen und ein Lektorat, und für die Gestaltung der Tabellen 1 und 2. Alles steht im KI-Bericht 12.3 und im Raster 12.4.", f:"Was haben Sie ohne KI gemacht?", fa:"Thema und Fragestellung, beide Interviews, die Zusammenfassungen der Interviews, die Zuordnung an den Transkripten geprüft, den Inhalt der Tabellen. Jede vorgeschlagene Quelle habe ich am Original gelesen."},
+{g:"Reflexion/KI", q:"Die Vereinbarung erlaubte KI für Recherche, Gliederung und Textverständnis. Sie haben mehr gemacht. Wie sehen Sie das?", a:"Ich sehe das kritisch. Ich habe es vollständig offengelegt, aber Formulierungen, ergänzende Abschnitte und die Gestaltung der Tabellen gehen über den Rahmen hinaus. Das hätte ich vorher mit Ihnen absprechen müssen.", f:"Welche Abschnitte hat die KI vorgeschlagen?", fa:"Laut meinem Bericht: Prüfung der Hypothese, Grenzen der Arbeit, weiterführende Fragen und das Nachwort. Die Inhalte habe ich geprüft und verantwortet."},
+{g:"Reflexion/KI", q:"Hat Ihnen die KI auch Fehler eingebaut?", a:"Bei der Quellenprüfung haben wir Fehler gefunden: Eine Studie war der falschen Hochschule zugeordnet, Zahlen dem falschen Jahr. Seither prüfe ich jede Zahl am Original, auch wenn KI geholfen hat.", f:"Wer hat den Fehler gemacht, Sie oder das Tool?", fa:"«selbst ergänzen: ehrlich sagen, woher der Fehler kam.» Verantwortlich bin ich so oder so."},
+{g:"Reflexion/KI", q:"Wie hat Ihre eigene Firma die Arbeit beeinflusst?", a:"Sie hat das Thema motiviert und mir Zugang zur Praxis gegeben. Gleichzeitig bin ich nicht neutral, das steht in 8.4. «selbst ergänzen: deine Firma kurz beschreiben.»", f:"Und was nehmen Sie für die Firma mit?", fa:"Dass Automatisierung nicht nur Abläufe verändert, sondern auch, wer überhaupt noch eingestellt wird. Darüber denke ich heute mehr nach."},
+{g:"Reflexion/KI", q:"Warum haben Sie die Leitfrage im Oktober geändert?", a:"Von «Geschäftsmodelle» zu «Tätigkeitsfelder», am 11. Oktober 2026. Geschäftsmodelle habe ich in den Interviews nicht erhoben. Hypothese und Interviews betreffen Tätigkeits- und Berufsfelder.", f:"Kapitel 5 heisst aber noch «innovative Geschäftsmodelle». Warum?", fa:"Das habe ich übersehen. Konsequent wäre gewesen, auch den Kapiteltitel anzupassen."},
+{g:"Reflexion/KI", q:"Was war die grösste Schwierigkeit im Prozess?", a:"Das Tempo des Themas und die Interviews. Die AXA-Studie 2026 kam erst wenige Wochen vor der Abgabe. Die Interviews waren für Mai bis Juni geplant und fanden erst im September statt, weil die Terminfindung lange dauerte.", f:"Was hat das für die Qualität bedeutet?", fa:"Wenig Zeit zwischen Interviews und Abgabe. Das sieht man wohl an den Fallanalysen, die eher nacherzählen als verdichten."},
+{g:"Reflexion/KI", q:"Was haben Sie methodisch gelernt?", a:"Wie man Fragen stellt, die nicht nur Werbesprüche bringen, und wie man im Gespräch nachfragt. Einige der wichtigsten Aussagen kamen gar nicht auf meine geplanten Fragen. Und wie man mit Kategorien auswertet.", f:"Und was würden Sie im Interview anders machen?", fa:"Bei jeder Kernaussage nach einem Beispiel und einer Zahl fragen. Und offen fragen statt mit «Du schreibst, dass …»."},
+{g:"Reflexion/KI", q:"Würden Sie mit Ihrem heutigen Wissen noch dieselbe Hypothese aufstellen?", a:"Ich würde sie schärfer formulieren: zwischen KMU mit eigenem Marketing und Agenturen unterscheiden, und statt «formell keine Stellen abgebaut» fragen, ob Stellen nicht mehr geschaffen werden.", f:"Ist eine Hypothese, die man nachträglich ändert, noch eine Hypothese?", fa:"Nachträglich ändern darf ich sie in der Arbeit nicht. Aber für eine nächste Untersuchung ist genau das der Gewinn: Die alte Hypothese wurde teilweise widerlegt, daraus entsteht eine bessere."}
+];
+
+const ZAHLEN = [
+["Frey &amp; Osborne 2013: Anteil US-Beschäftigung mit hohem Risiko","47 %"],
+["Arntz, Gregory &amp; Zierahn 2016: automatisierbar (21 OECD-Länder)","rund 9 %"],
+["IWF 2024: KI-exponiert weltweit","fast 40 %"],
+["IWF 2024: KI-exponiert in Industrieländern","rund 60 %"],
+["Goldman Sachs 2023: exponierte Vollzeitstellen weltweit","rund 300 Millionen"],
+["WEF 2025: bis 2030 neu geschaffen / verdrängt","rund 11 Mio. / rund 9 Mio."],
+["Brynjolfsson, Li &amp; Raymond 2025: mehr gelöste Anfragen pro Stunde","+15 % (über 5000 Agents)"],
+["Brynjolfsson, Chandar &amp; Chen 2026: betroffene Altersgruppe","22 bis 25 Jahre"],
+["Lee et al. 2025: befragte Wissensarbeitende","319"],
+["AXA 2025: KMU mit Zeitgewinn (2024)","57 % (46 %)"],
+["AXA 2025: Personalverzicht / Stellenausbau","2 % / 10 %"],
+["AXA 2026: Zeitersparnis ohne Stellenwirkung / erwarten Personalverzicht","47 % / 12 %"],
+["AXA: KI bewusst integriert 2024, 2025, 2026","22 %, 34 %, 35 %"],
+["AXA: Nichtnutzer 2024, 2025, 2026","45 %, 29 %, 26 %"],
+["AXA: KI als Chance 2024, 2025, 2026","35 %, 45 %, 41 %"],
+["AXA: klare Datenschutzregel / bei Mikro (5 bis 9 MA)","rund ein Drittel / 23 %"],
+["AXA 2025: Übersetzungen, Korrespondenz, Werbetexte","52 %, 47 %, 38 %"],
+["AXA 2025: KI für personalisierte Werbung / Bildgenerierung","24 % / 23 %"],
+["HSLU 2024: ChatGPT / Copilot bei Marketingfachleuten","95 % / 42 %"],
+["Raiffeisen 2026: Vorteil Automatisierung / Produktivität","47 % / 37 %"],
+["Raiffeisen 2024: erwarten überhaupt Stellenabbau","weniger als ein Viertel"],
+["KMU nach BFS: Grenze / Anteil Firmen / Anteil Stellen","unter 250 / über 99 % / rund zwei Drittel"],
+["Mikro, klein, mittel (Mitarbeitende)","1 bis 9, 10 bis 49, 50 bis 249"],
+["Fall 1: Teamgrösse / Personen im Marketing","7 / 1"],
+["Fall 1: Hook-Varianten pro Skript","10 bis 20"],
+["Foundry: Team früher / heute","40 bis 45 / 10 bis 12"],
+["Foundry: Anteil Zeit für Upskilling","rund 25 %"],
+["Foundry: KI-Lizenzbudget pro Jahr","rund 120 000 (Währung prüfen)"],
+["Foundry: Anteil Kommunikation mit Authentizitätsbedarf","oberste 10 bis 20 %"],
+["Moser: Spontanbewerbungen pro Tag","etwa 20"],
+["Moser-Interview: Dauer / Datum","59 Minuten / 10.9.2026"],
+["Interview 1: Datum / Rückfrage Teamgrösse","4.9.2026 / 11.10.2026"],
+["Leitfaden: Fragen / Blöcke","12 / 4"],
+["Tabelle 1: Kategorien (davon induktiv)","8 (1)"],
+["Tabelle 2: Thesen","5"],
+["DSG gilt direkt für KI seit","1. September 2023"],
+["Transformer-Architektur","2017 (Vaswani et al.)"],
+["Turing-Test","1950"],
+["Abgabe / Leitfrage geändert","19.10.2026 / 11.10.2026"],
+["Note schriftlich / Prozess / Gewicht Fachgespräch","4.25 / 6 / 15 %"]
+];
+
+const P = "mafg_";
+const ld = (k, d) => { try { const v = localStorage.getItem(P + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+const sv = (k, v) => { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&(?!amp;|lt;|gt;)/g, "&amp;");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const OWN = s => s.replace(/«selbst ergänzen([^»]*)»/g, '<mark class="own">selbst ergänzen$1</mark>');
+
+const SUMMARY = "Meine Arbeit fragt, ob KI im Marketing von Schweizer KMU vor allem Stellen abbaut oder neue Chancen und Tätigkeitsfelder schafft. Meine Hypothese war: KI macht Aufgaben effizienter, ohne formellen Abbau, und es entstehen neue, strategischere Berufsfelder. Ich habe Theorie und Schweizer Studien ausgewertet, also AXA, HSLU, Raiffeisen und HWZ/Swisscom, zwei Extrempositionen gegenübergestellt und zwei Experteninterviews geführt: mit dem Gründer einer Webdesignfirma mit sieben Leuten und mit Sacha Moser von der Agentur Foundry. Ausgewertet habe ich in Anlehnung an Mayring, dann habe ich Theorie, Studien und Interviews trianguliert. Ergebnis: In KMU wirkt KI vor allem als Augmentation, die AXA-Studien zeigen über drei Jahre kaum Personalverzicht. Bei Foundry ist das Team aber von 40 bis 45 auf 10 bis 12 geschrumpft, laut Moser massgeblich wegen KI. Mein wichtigster Befund: Der Effekt zeigt sich weniger in Entlassungen als in Stellen, die nicht mehr geschaffen oder nachbesetzt werden, und er trifft Einsteigende und Agenturen am stärksten. Die Hypothese ist deshalb nur teilweise bestätigt. Die grösste Grenze: nur zwei Interviews, und keiner der Fälle hat eine eigentliche Marketingabteilung.";
+
+// Fortschritt
+const rate = ld("rate", {});      // Fragen: "f0" -> 2 gewusst, 1 teilweise, 0 nicht
+const krate = ld("krate", {});    // Kritik: index -> 0..2
+const done = ld("done", {});      // Teile als erledigt markiert
+function progress() {
+  const fq = FRAGEN.filter((_, i) => rate["f" + i] === 2).length / FRAGEN.length;
+  const kq = KRITIK.filter((_, i) => krate[i] === 2).length / KRITIK.length;
+  const sq = SECTIONS.filter(s => done[s.id]).length / SECTIONS.length;
+  const p = Math.round((fq * 0.45 + kq * 0.3 + sq * 0.25) * 100);
+  sv("planpct", p); return p;
+}
+
+function nav() {
+  const cur = (location.hash.slice(1) || "start").split("/")[0];
+  $("#nav").innerHTML = `<a href="#start" class="${cur === "start" ? "on" : ""}">Übersicht</a>` +
+    SECTIONS.map(s => `<a href="#${s.id}" class="${cur === s.id ? "on" : ""}">${s.short}</a>`).join("");
+}
+const doneBtn = id => `<p class="pn"><span></span><button class="btn ${done[id] ? "on" : "ghost"}" data-done="${id}">${done[id] ? "Erledigt" : "Als erledigt markieren"}</button></p>`;
+
+// Seiten
+function start() {
+  const p = progress();
+  const weak = FRAGEN.map((q, i) => ({q, i})).filter(x => rate["f" + x.i] === 0).length;
+  return `<div class="hero"><div><p class="crumb">Fachgespräch · Januar 2027 · <mark class="own">Datum selbst ergänzen</mark></p><h1>Maturaarbeit · Fachgespräch</h1>
+  <p>20 bis 25 Minuten mit Jakob Kampik und Alexa Bezel. Aufgezeichnet, zählt 15 %.</p></div>
+  <div class="count"><span>${p}</span>% bereit</div></div>
+  <div class="bar"><div style="width:${p}%"></div></div>
+  <div class="how"><b>Reihenfolge</b><ol>
+  <li><a href="#prof">Professor erklärt</a> lesen, 10 Minuten.</li>
+  <li><a href="#kern">Kern</a> und Glossar, bis du jeden Begriff in einem Satz erklären kannst.</li>
+  <li><a href="#kritik">Alle 19 Kritikpunkte</a> laut beantworten. Das ist der wichtigste Teil.</li>
+  <li><a href="#pflicht">Pflichtantworten</a> in eigenen Worten aufschreiben.</li>
+  <li>Jeden Tag: <a href="#zahlen">Zahlen-Drill</a> und 10 Karten <a href="#fragen">Fragen-Training</a>.</li>
+  <li>Zwei- bis dreimal die <a href="#sim">Simulation</a> mit Timer, laut sprechen.</li></ol></div>
+  <div class="list">${SECTIONS.map(s => `<a class="row" href="#${s.id}"><b>${s.n}</b><span>${s.t}</span><span class="go">${done[s.id] ? "erledigt" : "öffnen"}</span></a>`).join("")}</div>
+  <p class="small">Noch nicht gewusst: ${weak} Fragen. Kritikpunkte sicher: ${KRITIK.filter((_, i) => krate[i] === 2).length} von 19. Fortschritt speichert dein Browser auf diesem Gerät. Gelb markierte Stellen musst du selbst ergänzen.</p>`;
+}
+
+function prof() { return `<h1>Professor erklärt</h1>${PROF}${doneBtn("prof")}`; }
+
+function kern() {
+  return `<h1>Meine Arbeit im Kern</h1><p class="lead">Alle Zahlen und Quellen aus deiner Arbeit. Lies pro Kapitel die Kernaussage laut und sag sie dann ohne hinzuschauen.</p>
+  ${KERN.map(k => `<details class="chk"><summary>Kapitel ${k.k}: ${k.t}</summary>${k.body}</details>`).join("")}
+  <h2>Glossar</h2><p>Klick auf einen Begriff, erkläre ihn zuerst selbst, dann vergleichen.</p>
+  ${GLOSSAR.map(g => `<details class="chk"><summary>${g[0]}</summary><p>${g[1]}</p></details>`).join("")}
+  ${doneBtn("kern")}`;
+}
+
+function kritik() {
+  const n = KRITIK.filter((_, i) => krate[i] === 2).length;
+  return `<h1>Die Kritik und meine Antwort</h1><p class="lead">Die 19 Punkte der Korreferentin. Lies die Kritik, antworte laut nach dem Schema «Das stimmt, weil … Heute würde ich … Daraus folgt …», dann aufdecken.</p>
+  <p class="small">Sicher: ${n} von 19.</p>
+  ${KRITIK.map((k, i) => `<div class="kc" id="k${i}"><h3>${i + 1}. ${k.q} ${state(krate[i])}</h3>
+   <button class="btn sm" data-kr="${i}" data-step="v">Urteil des Professors</button>
+   <div class="hide" data-kv="${i}"><p class="sol"><b>Urteil:</b> ${k.v}</p>
+   <button class="btn sm" data-kr="${i}" data-step="a">Modellantwort</button></div>
+   <div class="hide" data-ka="${i}"><p class="sol"><b>Modellantwort:</b> ${OWN(k.a)}</p>
+   <button class="btn sm" data-kr="${i}" data-step="f">Nachfrage</button></div>
+   <div class="hide" data-kf="${i}"><p class="sol"><b>Nachfrage:</b> «${k.f}»</p>
+   <button class="btn sm" data-kr="${i}" data-step="fa">Antwort darauf</button></div>
+   <div class="hide" data-kfa="${i}"><p class="sol">${OWN(k.fa)}</p>
+   <p class="btns">${rateBtns("k" + i, krate[i])}</p></div></div>`).join("")}
+  ${doneBtn("kritik")}`;
+}
+const state = r => r === undefined ? "" : `<span class="state ${r === 2 ? "y" : r === 0 ? "n" : ""}">${["nicht gewusst", "teilweise", "gewusst"][r]}</span>`;
+const rateBtns = (id, cur) => [["Gewusst", 2, "good"], ["Teilweise", 1, ""], ["Nicht gewusst", 0, "bad"]].map(([l, v, c]) => `<button class="btn sm ${c} ${cur === v ? "on" : ""}" data-rate="${id}" data-v="${v}">${l}</button>`).join("");
+
+function pflicht() {
+  const own = ld("own", {});
+  return `<h1>Was ich mündlich liefern muss</h1><p class="lead">Diese Antworten erwarten sie sicher. Schreib zuerst deine eigene Version ins Feld, dann vergleich mit dem Vorschlag. Am Schluss zählt, was du in deinen Worten sagst.</p>
+  ${PFLICHT.map((p, i) => `<h3>${p.t}</h3><p class="small">${p.hint}</p>
+   <textarea class="ans wide note-in" rows="${p.own ? 6 : 4}" data-own="${i}" placeholder="${p.own ? "Das schreibst du selbst." : "Deine Antwort in eigenen Worten"}">${own[i] ? esc(own[i]).replace(/</g, "&lt;") : ""}</textarea>
+   ${p.own ? "" : `<p><button class="btn sm" data-show="pf${i}">Vorschlag zeigen</button></p><p class="sol hide" id="pf${i}">${OWN(p.a)}</p>`}`).join("")}
+  ${doneBtn("pflicht")}`;
+}
+
+let satzI = null, satzStep = 0;
+function satz() {
+  if (satzI === null) satzI = Math.floor(Math.random() * SAETZE.length);
+  const s = SAETZE[satzI];
+  const steps = [
+    `<p><b>1.</b> Erkläre den Satz in eigenen Worten und nenne seine Basis (Quelle oder eigene Einschätzung).</p><button class="btn" data-satz="1">Basis zeigen</button>`,
+    `<p class="sol"><b>Basis:</b> ${s.b}</p><p><b>2.</b> «Was bedeutet dieser Satz genau?» Sag es noch einmal, ohne ein Wort aus dem Satz zu wiederholen.</p><button class="btn" data-satz="2">Weiter</button>`,
+    `<p class="sol"><b>Basis:</b> ${s.b}</p><p><b>3.</b> «Was in diesem Absatz sagt nichts zur Sache?» Nenne das schwächste Wort oder die schwächste Behauptung.</p><button class="btn" data-satz="3">Auflösung</button>`,
+    `<p class="sol"><b>Basis:</b> ${s.b}</p><p class="sol"><b>Schwachstelle:</b> ${s.n}</p><button class="btn" data-satz="next">Nächster Satz</button>`
+  ];
+  return `<h1>Satz-Test</h1><p class="lead">Ein zufälliger Satz aus deiner Arbeit. So prüfen sie, ob du sie selbst verstehst. Sprich laut.</p>
+  <div class="card" style="cursor:default"><div>«${s.s}»</div><div class="back small">${s.w}</div></div>
+  ${steps[satzStep]}<p class="small">${SAETZE.length} Sätze im Pool.</p>${doneBtn("satz")}`;
+}
+
+let fgGroup = "Alle", fgCur = null, fgShow = 0;
+const GROUPS = ["Alle", "Theorie", "Methode", "Interviews", "Synthese", "Reflexion/KI"];
+function pickWeighted(list) {
+  const w = list.map(x => { const r = rate["f" + x.i]; return r === undefined ? 3 : r === 0 ? 6 : r === 1 ? 3 : 1; });
+  let t = w.reduce((a, b) => a + b, 0) * Math.random();
+  for (let k = 0; k < list.length; k++) { t -= w[k]; if (t <= 0) return list[k].i; }
+  return list[list.length - 1].i;
+}
+function fragen() {
+  const pool = FRAGEN.map((q, i) => ({q, i})).filter(x => fgGroup === "Alle" || x.q.g === fgGroup);
+  if (fgCur === null || !pool.some(x => x.i === fgCur)) { fgCur = pickWeighted(pool); fgShow = 0; }
+  const q = FRAGEN[fgCur];
+  const stat = g => { const L = FRAGEN.map((q, i) => ({q, i})).filter(x => g === "Alle" || x.q.g === g); return `${L.filter(x => rate["f" + x.i] === 2).length}/${L.length}`; };
+  return `<h1>Fragen-Training</h1><p class="lead">${FRAGEN.length} harte Fragen. Erst laut antworten, 30 bis 90 Sekunden, dann aufdecken und ehrlich bewerten. Was du nicht wusstest, kommt öfter.</p>
+  <div class="tabs">${GROUPS.map(g => `<a href="#" data-grp="${g}" class="${g === fgGroup ? "on" : ""}">${g} ${stat(g)}</a>`).join("")}</div>
+  <div class="qhead"><span>${q.g}</span><span>${state(rate["f" + fgCur])}</span></div>
+  <div class="qcard"><h2>${q.q}</h2></div>
+  ${fgShow >= 1 ? `<p class="sol"><b>Musterantwort:</b> ${OWN(q.a)}</p><p class="sol"><b>Nachfrage:</b> «${q.f}»</p>` : `<button class="btn" data-fg="1">Musterantwort zeigen</button>`}
+  ${fgShow === 1 ? `<button class="btn ghost" data-fg="2">Antwort auf Nachfrage</button>` : ""}
+  ${fgShow >= 2 ? `<p class="sol">${OWN(q.fa)}</p>` : ""}
+  ${fgShow >= 1 ? `<p class="btns">${rateBtns("f" + fgCur, rate["f" + fgCur])}</p>` : ""}
+  <p class="pn"><a href="#" data-fgnext="1">Überspringen</a></p>
+  <details class="chk"><summary>Alle Fragen als Liste</summary>${FRAGEN.map((q, i) => `<p><b>${q.g}:</b> ${q.q} ${state(rate["f" + i])}</p>`).join("")}</details>
+  ${doneBtn("fragen")}`;
+}
+
+// Simulation
+let sim = ld("sim", null), simTimer = null;
+function newSim() {
+  const weakFirst = FRAGEN.map((q, i) => ({i, r: rate["f" + i]})).sort((a, b) => (a.r ?? 1.5) - (b.r ?? 1.5) + (Math.random() - 0.5));
+  const qs = []; const used = new Set();
+  for (const g of GROUPS.slice(1)) { const x = weakFirst.find(y => FRAGEN[y.i].g === g && !used.has(y.i)); if (x) { qs.push({t: "f", i: x.i}); used.add(x.i); } }
+  for (const x of weakFirst) { if (qs.length >= 7) break; if (!used.has(x.i)) { qs.push({t: "f", i: x.i}); used.add(x.i); } }
+  shuffle([...KRITIK.keys()]).slice(0, 2 + Math.floor(Math.random() * 2)).forEach(i => qs.push({t: "k", i}));
+  sim = {start: Date.now(), qs: shuffle(qs), pos: -1, show: 0, check: {}, note: ""}; sv("sim", sim);
+}
+function simQ(x) { return x.t === "f" ? {q: FRAGEN[x.i].q, a: FRAGEN[x.i].a, f: FRAGEN[x.i].f, fa: FRAGEN[x.i].fa} : {q: `Die Korreferentin schreibt: «${KRITIK[x.i].q}» Was sagen Sie dazu?`, a: KRITIK[x.i].a, f: KRITIK[x.i].f, fa: KRITIK[x.i].fa}; }
+const CHECK = [["Präzision", "Zahlen, Namen und Quellen stimmen genau."], ["Ehrlichkeit", "Nichts behauptet, was nicht in Arbeit oder Quellen steht. Lücken zugegeben."], ["Fachbegriffe", "Exposition, Augmentation, Triangulation usw. richtig verwendet."], ["Länge", "Antworten 30 bis 90 Sekunden, dann aufgehört."], ["Umgang mit Kritik", "Anerkannt, begründet, weitergedacht. Nicht verteidigt."]];
+function simPage() {
+  if (!sim) return `<h1>Simulation</h1><p class="lead">25 Minuten wie im echten Gespräch. Herr Kampik eröffnet, dann folgen 9 bis 10 Fragen mit kritischer Nachfrage, zuerst die, die du noch nicht kannst. Sprich jede Antwort laut, am besten nimmst du dich mit dem Handy auf.</p><button class="btn" data-sim="new">Simulation starten</button>${doneBtn("sim")}`;
+  const end = sim.pos >= sim.qs.length;
+  let body;
+  if (sim.pos === -1) body = `<p class="small">Herr Kampik</p><div class="qcard"><h2>«Fassen Sie Ihre Arbeit in zwei Minuten zusammen.»</h2></div>
+    ${sim.show ? `<p class="sol"><b>Musterantwort (ca. 2 Minuten):</b> ${SUMMARY}</p><button class="btn" data-sim="next">Nächste Frage</button>` : `<button class="btn" data-sim="show">Musterantwort zeigen</button>`}`;
+  else if (!end) { const q = simQ(sim.qs[sim.pos]);
+    body = `<p class="small">Frage ${sim.pos + 1} von ${sim.qs.length}</p><div class="qcard"><h2>${q.q}</h2></div>
+    ${sim.show >= 1 ? `<p class="sol"><b>Musterantwort:</b> ${OWN(q.a)}</p>` : `<button class="btn" data-sim="show">Musterantwort zeigen</button>`}
+    ${sim.show >= 1 ? `<p class="small">Nachfrage</p><div class="qcard"><h2>«${q.f}»</h2></div>` : ""}
+    ${sim.show === 1 ? `<button class="btn" data-sim="show">Antwort zeigen</button>` : ""}
+    ${sim.show >= 2 ? `<p class="sol">${OWN(q.fa)}</p><button class="btn" data-sim="next">${sim.pos + 1 === sim.qs.length ? "Gespräch beenden" : "Nächste Frage"}</button>` : ""}`; }
+  else body = `<h2>Selbsteinschätzung</h2><p>Bewerte dich ehrlich, am besten mit der Aufnahme.</p>
+    ${CHECK.map(([c, d], i) => `<div class="simq"><b>${c}</b><p class="small">${d}</p>${[["gut", 2, "good"], ["mittel", 1, ""], ["schwach", 0, "bad"]].map(([l, v, cl]) => `<button class="btn sm ${cl} ${sim.check[i] === v ? "on" : ""}" data-chk="${i}" data-v="${v}">${l}</button>`).join("")}</div>`).join("")}
+    <h3>Notiz für das nächste Mal</h3><textarea class="ans wide" rows="3" id="simnote">${esc(sim.note || "").replace(/</g, "&lt;")}</textarea>
+    <p><button class="btn" data-sim="new">Neue Simulation</button></p>`;
+  return `<span class="timer big" id="clock">25:00</span><h1>Simulation</h1>${body}<p class="pn"><a href="#" data-sim="reset">Abbrechen</a></p>${doneBtn("sim")}`;
+}
+function tick() {
+  const el = $("#clock"); if (!el || !sim) return;
+  const left = 25 * 60 - Math.floor((Date.now() - sim.start) / 1000);
+  const a = Math.abs(left); el.textContent = (left < 0 ? "+" : "") + `${Math.floor(a / 60)}:${String(a % 60).padStart(2, "0")}`;
+  el.classList.toggle("over", left < 0);
+}
+
+// Zahlen-Drill
+let zq = null, zShow = false;
+function zahlen() {
+  const zr = ld("zr", {});
+  if (!zq || !zq.length) zq = shuffle([...ZAHLEN.keys()]);
+  const i = zq[0]; const z = ZAHLEN[i];
+  const sure = ZAHLEN.filter((_, k) => zr[k] === 1).length;
+  return `<h1>Zahlen-Drill</h1><p class="lead">Schnell, laut, ohne nachzudenken. Falsche kommen in dieser Runde nochmals.</p>
+  <p class="small">Sicher: ${sure} von ${ZAHLEN.length} · in dieser Runde noch ${zq.length}</p>
+  <div class="card" data-z="flip"><div>${z[0]}</div>${zShow ? `<div class="back">${z[1]}</div>` : `<div class="back small">Tippen zum Aufdecken</div>`}</div>
+  ${zShow ? `<button class="btn good" data-zr="1">Gewusst</button><button class="btn bad" data-zr="0">Nicht gewusst</button>` : ""}
+  <details class="chk"><summary>Alle Zahlen als Liste</summary><div class="tw"><table>${ZAHLEN.map((z, k) => `<tr><td>${z[0]}</td><td><b>${z[1]}</b></td><td>${zr[k] === 1 ? '<span class="y">sicher</span>' : zr[k] === 0 ? '<span class="n">üben</span>' : ""}</td></tr>`).join("")}</table></div></details>
+  ${doneBtn("zahlen")}`;
+}
+
+function render() {
+  nav(); clearInterval(simTimer);
+  const h = (location.hash.slice(1) || "start").split("/")[0];
+  const R = {start, prof, kern, kritik, pflicht, satz, fragen, sim: simPage, zahlen};
+  $("#app").innerHTML = (R[h] || start)();
+  if (h === "sim" && sim) { tick(); simTimer = setInterval(tick, 1000); }
+  progress();
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-done],[data-kr],[data-rate],[data-show],[data-satz],[data-grp],[data-fg],[data-fgnext],[data-sim],[data-chk],[data-z],[data-zr]");
+  if (!t) return; const d = t.dataset;
+  if (d.done) { done[d.done] = !done[d.done]; sv("done", done); render(); return; }
+  if (d.kr !== undefined) { const m = {v: "kv", a: "ka", f: "kf", fa: "kfa"}[d.step]; document.querySelector(`[data-${m}="${d.kr}"]`).classList.remove("hide"); t.remove(); return; }
+  if (d.rate) { e.preventDefault(); const v = +d.v;
+    if (d.rate[0] === "k") { krate[d.rate.slice(1)] = v; sv("krate", krate); const y = scrollY; render(); scrollTo(0, y); return; }
+    rate[d.rate] = v; sv("rate", rate); fgCur = null; render(); scrollTo(0, 0); return; }
+  if (d.show) { $("#" + d.show).classList.remove("hide"); t.remove(); return; }
+  if (d.satz) { if (d.satz === "next") { let n; do { n = Math.floor(Math.random() * SAETZE.length); } while (n === satzI && SAETZE.length > 1); satzI = n; satzStep = 0; } else satzStep = +d.satz; render(); return; }
+  if (d.grp) { e.preventDefault(); fgGroup = d.grp; fgCur = null; render(); return; }
+  if (d.fg) { fgShow = +d.fg; render(); return; }
+  if (d.fgnext) { e.preventDefault(); fgCur = null; render(); return; }
+  if (d.sim) { e.preventDefault();
+    if (d.sim === "new") newSim();
+    else if (d.sim === "reset") { sim = null; sv("sim", null); }
+    else if (d.sim === "show") sim.show++;
+    else if (d.sim === "next") { sim.pos++; sim.show = 0; }
+    if (sim) sv("sim", sim); render(); scrollTo(0, 0); return; }
+  if (d.chk !== undefined) { sim.check[d.chk] = +d.v; sv("sim", sim); render(); return; }
+  if (d.z) { zShow = true; render(); return; }
+  if (d.zr !== undefined) { const zr = ld("zr", {}); const i = zq.shift(); zr[i] = +d.zr; sv("zr", zr); if (+d.zr === 0) zq.push(i); zShow = false; render(); return; }
+});
+document.addEventListener("input", e => {
+  if (e.target.dataset.own !== undefined) { const o = ld("own", {}); o[e.target.dataset.own] = e.target.value; sv("own", o); }
+  if (e.target.id === "simnote" && sim) { sim.note = e.target.value; sv("sim", sim); }
+});
+window.addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+render();
+
+</script>
+</body>
+</html>
