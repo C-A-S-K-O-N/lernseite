@@ -146,11 +146,11 @@ table.conj td,table.conj th{white-space:nowrap}
 .kc{margin-bottom:6px}.kc .btn.sm{margin-top:6px}textarea.ans{font-size:15.5px;line-height:1.5;max-width:720px;display:block}
 .qcard h2{margin-top:8px}</style></head>
 <body>
-<header><div class="top"><a class="home" href="index.html">← Alle Fächer</a><b>Maturaarbeit · Fachgespräch</b><span>Januar 2027</span></div><nav id="nav"></nav></header>
+<header><div class="top"><a class="home" href="index.html">← Alle Fächer</a><b>Maturaarbeit · Fachgespräch</b><span>Fr 8.1.2027</span></div><nav id="nav"></nav></header>
 <main id="app"></main>
 <script>
 
-const EXAM_DATE = "2027-01-15"; // genaues Datum selbst ergänzen
+const EXAM_DATE = "2027-01-08";
 const SECTIONS = [
   {id:"prof", n:1, t:"Professor erklärt", short:"So läuft es"},
   {id:"kern", n:2, t:"Meine Arbeit im Kern", short:"Kern"},
@@ -631,7 +631,7 @@ const doneBtn = id => `<p class="pn"><span></span><button class="btn ${done[id] 
 function start() {
   const p = progress();
   const weak = FRAGEN.map((q, i) => ({q, i})).filter(x => rate["f" + x.i] === 0).length;
-  return `<div class="hero"><div><p class="crumb">Fachgespräch · Januar 2027 · <mark class="own">Datum selbst ergänzen</mark></p><h1>Maturaarbeit · Fachgespräch</h1>
+  return `<div class="hero"><div><p class="crumb">Fachgespräch · Freitag, 8. Januar 2027</p><h1>Maturaarbeit · Fachgespräch</h1>
   <p>20 bis 25 Minuten mit Jakob Kampik und Alexa Bezel. Aufgezeichnet, zählt 15 %.</p></div>
   <div class="count"><span>${p}</span>% bereit</div></div>
   <div class="bar"><div style="width:${p}%"></div></div>
